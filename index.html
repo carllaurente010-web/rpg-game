@@ -5,12 +5,12 @@
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#263d5d 0,#0b1423 48%,#070c15 100%);color:var(--text);font:14px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}header{position:sticky;top:0;z-index:10;text-align:center;padding:14px 12px;background:#08111feF;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}h1{margin:0;color:var(--gold);font-size:22px;letter-spacing:2px}header small{color:var(--muted)}.wrap{max-width:1050px;margin:auto;padding:12px;display:grid;gap:11px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stat,.card{background:linear-gradient(145deg,#17263a,#0f1929);border:1px solid var(--line);border-radius:15px;padding:12px;box-shadow:0 9px 24px #0004}.stat span{display:block;color:var(--muted);font-size:11px}.stat b{color:var(--gold);font-size:18px}.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:11px}.card h2{font-size:15px;margin:0 0 10px;color:var(--cyan);display:flex;justify-content:space-between;align-items:center}.arena{min-height:240px;text-align:center;padding:15px;border-radius:12px;background:radial-gradient(circle at 50% 40%,#304966,#121e30 72%);display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;overflow:hidden}.arena:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent,#ffffff08,transparent);pointer-events:none}.monster{font-size:68px;filter:drop-shadow(0 8px 9px #0009);animation:float 2.4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-8px) scale(1.03)}}.name{font-weight:850;font-size:19px}.muted{color:var(--muted);font-size:12px}.bar{height:12px;background:#070d16;border:1px solid #344a66;border-radius:30px;overflow:hidden;width:100%;margin:6px 0}.fill{height:100%;background:linear-gradient(90deg,#e34e5e,#ff9b70);transition:width .2s}.xp{background:linear-gradient(90deg,#36b6c7,#8be7cf)}.energy{background:linear-gradient(90deg,#9270e8,#d3a0ff)}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}button{border:1px solid #526b8b;background:linear-gradient(180deg,#344e6c,#20334b);color:white;border-radius:10px;padding:10px 9px;font-weight:750;font-size:12px;min-height:40px;cursor:pointer}button:active{transform:scale(.98)}button.gold{background:linear-gradient(180deg,#f5d080,#b78032);color:#241807;border:0}button:disabled{opacity:.4;cursor:not-allowed}.tabs{display:flex;gap:6px;overflow:auto;padding-bottom:3px}.tabs button{flex:1;white-space:nowrap}.tabs button.active{border-color:var(--gold);background:#453a27;color:var(--gold)}.tabs button.gather-tab{background:linear-gradient(180deg,#4c7548,#24452d);border:1px solid #a3d58b;color:#f2ffe8;font-weight:900;box-shadow:0 0 0 1px #8bc87855,0 0 12px #76bd5b33}.list{display:grid;gap:7px}.item{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);padding:10px;border-radius:10px}.item b{display:block;font-size:13px}.item small{display:block;color:var(--muted);font-size:11px;margin-top:2px}.item button{min-width:100px}.log{height:105px;overflow:auto;color:var(--muted);font-size:11px;line-height:1.6}.log div{padding:2px 0;border-bottom:1px solid #ffffff0c}.pill{display:inline-block;padding:3px 7px;border-radius:20px;background:#31435b;color:#c8d8ec;font-size:10px}.boss{color:#ffb0a7}.notice{color:var(--green);font-size:12px;min-height:17px;margin-top:4px}.footer{text-align:center;color:var(--muted);font-size:10px;padding:3px 0 18px}.tools{display:flex;gap:6px}.tools button{min-height:30px;padding:5px 8px}
 @media(max-width:680px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.stat b{font-size:16px}.wrap{padding:9px}.card{padding:10px}.actions button{font-size:11px;padding:9px 5px}}
 .tabs{flex-wrap:wrap}.tabs button{flex:0 0 auto}.rarity{font-weight:800;color:var(--gold)}.system-note{padding:9px;border:1px solid var(--line);border-radius:10px;background:#0c1726;color:var(--muted);font-size:12px;line-height:1.5}.gather-meter{padding:13px;border:1px solid #54794b;border-radius:13px;background:linear-gradient(145deg,#182f25,#0c1c1a);display:grid;gap:8px}.gather-meter .meter-title{display:flex;justify-content:space-between;gap:8px;align-items:center;font-weight:850}.gather-meter .meter-status{font-size:11px;color:#a8d99b}.gather-meter .bar{height:15px;margin:0;border-color:#52704c;background:#09140f}.gather-meter .fill{background:linear-gradient(90deg,#4b9b58,#b4e77c);box-shadow:0 0 12px #8ad66c88}.gather-meter .meter-foot{display:flex;justify-content:space-between;gap:8px;color:#b8cdb7;font-size:11px}</style></head><body>
-<header><h1>REALM OF EMBERS</h1><small>VERSION 4.0 · GEAR & ADVENTURE EXPANSION · Offline adventure</small></header>
+<header><h1>REALM OF EMBERS</h1><small>VERSION 5.0 · WORLD AWAKENING EXPANSION · Offline adventure</small></header>
 <main class="wrap">
 <section class="stats"><div class="stat"><span>GOLD</span><b id="gold">0</b></div><div class="stat"><span>PLAYER LEVEL</span><b id="level">1</b></div><div class="stat"><span>POWER</span><b id="power">5</b></div><div class="stat"><span>STAGE</span><b id="stageTop">1</b></div></section>
 <section class="layout"><div class="card"><h2><span>⚔ Battle Arena</span><span class="pill" id="area">Greenwood</span></h2><div class="arena"><div class="pill" id="enemyType">NORMAL ENEMY</div><div class="monster" id="monster">🟢</div><div class="name" id="enemyName">Mossling</div><div class="muted" id="enemyInfo">A creature of the old forest</div><div class="bar"><div class="fill" id="enemyBar"></div></div><div class="muted" id="enemyHp">20 / 20 HP</div><div class="notice" id="combatMsg"></div></div><div class="row" style="margin-top:9px"><span class="muted">EXP</span><b id="xpText">0 / 25</b></div><div class="bar"><div class="fill xp" id="xpBar"></div></div><div class="row"><span class="muted">Skill energy</span><b id="energyText">0 / 100</b></div><div class="bar"><div class="fill energy" id="energyBar"></div></div><div class="actions"><button class="gold" id="attackBtn">⚔ Attack</button><button id="skillBtn">✦ Power Strike</button><button id="autoBtn">Auto: ON</button></div></div>
 <div class="card"><h2>🧙 Adventurer</h2><div class="item"><div><b>Weapon</b><small id="weaponName">Worn Training Sword</small></div><b id="weaponDmg">+0 ATK</b></div><div class="item"><div><b>Armor</b><small id="armorName">Traveler Clothes</small></div><b id="armorDef">+0 DEF</b></div><div class="item"><div><b>Total damage</b><small>Per normal hit</small></div><b id="damage">5</b></div><div class="item"><div><b>Defense</b><small>Reduces enemy damage</small></div><b id="defense">0</b></div><div class="item"><div><b>Monster defeats</b><small>Lifetime total</small></div><b id="kills">0</b></div><div class="item"><div><b>Boss victories</b><small>Major milestones</small></div><b id="bossKills">0</b></div><div class="item"><div><b>Health</b><small id="healthText">100 / 100</small></div><b id="potions">0 potions</b></div></div></section>
-<section class="card"><div class="tabs"><button class="gather-tab" data-tab="gathering">🌲 GATHERING</button><button class="active" data-tab="upgrades">Upgrades</button><button data-tab="equipment">Equipment</button><button data-tab="skills">Skills</button><button data-tab="areas">Regions</button><button data-tab="quests">Quests</button><button data-tab="classes">Classes</button><button data-tab="pets">Pets</button><button data-tab="dungeon">Dungeons</button><button data-tab="crafting">Crafting</button><button data-tab="rebirth">Rebirth</button><button data-tab="map">World Map</button><button data-tab="daily">Daily</button><button data-tab="bosses">Boss Codex</button><button data-tab="market">Merchant</button></div><div id="tabContent" class="list" style="padding-top:11px"></div></section>
+<section class="card"><div class="tabs"><button class="gather-tab" data-tab="gathering">🌲 GATHERING</button><button class="active" data-tab="upgrades">Upgrades</button><button data-tab="equipment">Equipment</button><button data-tab="skills">Skills</button><button data-tab="areas">Regions</button><button data-tab="quests">Quests</button><button data-tab="classes">Classes</button><button data-tab="pets">Pets</button><button data-tab="dungeon">Dungeons</button><button data-tab="crafting">Crafting</button><button data-tab="rebirth">Rebirth</button><button data-tab="map">World Map</button><button data-tab="daily">Daily</button><button data-tab="bosses">Boss Codex</button><button data-tab="market">Merchant</button><button data-tab="worlds">Worlds</button><button data-tab="skilltree">Skill Tree</button><button data-tab="expeditions">Expeditions</button><button data-tab="collection">Collection</button><button data-tab="achievements">Achievements</button></div><div id="tabContent" class="list" style="padding-top:11px"></div></section>
 <section class="card"><h2><span>📜 Adventure Log</span><span class="tools"><button id="saveBtn">Save</button><button id="exportBtn">Export</button><button id="importBtn">Import</button><button id="resetBtn">Reset</button></span></h2><div class="log" id="log"></div></section><div class="footer">Autosaves locally · Offline single player · Your save stays in this browser</div>
 </main>
 <script>
@@ -281,6 +281,112 @@ function renderV4Market(){
 }
 const renderBeforeV4=renderTab;
 renderTab=function(){if(s.tab==='equipment'){renderV4Equipment();return}if(s.tab==='dungeon'){renderV4Dungeon();return}if(s.tab==='market'){renderV4Market();return}renderBeforeV4()};
+
+
+/* VERSION 5.0 — World Awakening expansion. Additive save migration. */
+s.v5={...(s.v5||{})};
+const v5=s.v5;
+v5.discovered=v5.discovered||['Greenwood'];
+v5.worldBossDay=v5.worldBossDay||'';
+v5.worldBossClaimed=!!v5.worldBossClaimed;
+v5.worldBossWins=v5.worldBossWins||{};
+v5.expeditions=v5.expeditions||[];
+v5.expeditionSerial=v5.expeditionSerial||1;
+v5.skillPoints=v5.skillPoints||0;
+v5.skills=v5.skills||{might:0,fortitude:0,precision:0,fortune:0,delver:0};
+v5.petRoster=v5.petRoster||[];
+v5.petLevels=v5.petLevels||{};
+v5.petEvolved=v5.petEvolved||{};
+v5.collections=v5.collections||{monsters:[],gear:[],regions:[],pets:[]};
+v5.achievements=v5.achievements||[];
+v5.exploreClaims=v5.exploreClaims||{};
+const v5Worlds=[
+ {name:'Greenwood',stage:1,boss:'Verdant Treant',icon:'🌳',desc:'An ancient forest where life energy gathers.',gold:250,shards:2},
+ {name:'Whispering Caves',stage:10,boss:'Cavern Wyrm',icon:'🦇',desc:'Echoing tunnels filled with crystal veins.',gold:600,shards:4},
+ {name:'Ashen Highlands',stage:25,boss:'Cinder Colossus',icon:'🌋',desc:'A scorched mountain range ruled by flame.',gold:1400,shards:7},
+ {name:'Sunken Ruins',stage:50,boss:'Abyssal Leviathan',icon:'🌊',desc:'A drowned kingdom beneath a dark sea.',gold:3200,shards:12},
+ {name:'Void Frontier',stage:100,boss:'Ancient Lich',icon:'🌌',desc:'A broken frontier where reality bends.',gold:7500,shards:20},
+ {name:'Celestial Rift',stage:200,boss:'Celestial Destroyer',icon:'✨',desc:'The final threshold beyond the stars.',gold:18000,shards:35},
+ {name:'Dragonfall Expanse',stage:300,boss:'Dragon King',icon:'🐲',desc:'A vast territory shaped by elder dragons.',gold:35000,shards:55},
+ {name:'Frostbound Crown',stage:450,boss:'Glacier Sovereign',icon:'❄️',desc:'A frozen crownland of ancient giants.',gold:70000,shards:80},
+ {name:'Clockwork Dominion',stage:650,boss:'The Timeless Engine',icon:'⚙️',desc:'A lost machine empire still turning.',gold:130000,shards:120},
+ {name:'Eternal Sanctum',stage:900,boss:'Eternal Arbiter',icon:'🏛️',desc:'A sanctuary at the edge of all worlds.',gold:250000,shards:180}
+];
+const v5Pets=[
+ ['Dawn Fox','🦊','attack',0.04],['Granite Tortoise','🐢','defense',0.06],['Tempest Falcon','🦅','attack',0.06],
+ ['Frost Lynx','🐈','critical',0.035],['Magma Cub','🐻','attack',0.08],['Tide Serpent','🐍','defense',0.08],
+ ['Star Moth','🦋','fortune',0.08],['Rune Stag','🦌','gather',0.12],['Thunder Hare','🐇','critical',0.055],['Voidling','👾','all',0.035]
+];
+const v5MonsterNames=['Mossling','Wild Boar','Cave Bat','Stone Golem','Ember Wolf','Young Drake','Void Knight','Ash Titan'];
+const v5BossNames=v5Worlds.map(w=>w.boss);
+function v5PetOwned(n){return v5.petRoster.includes(n)}
+function v5PetBonus(){
+ let a=0,d=0,crit=0,all=0;
+ v5Pets.forEach(([n,ic,t,val])=>{if(!v5PetOwned(n))return;let lv=v5.petLevels[n]||1,m=1+(lv-1)*.08+(v5.petEvolved[n]?1.2:0);if(t==='attack')a+=val*m;if(t==='defense')d+=val*m;if(t==='critical')crit+=val*m;if(t==='all')all+=val*m});
+ return {atk:a+all,def:d+all,crit:crit+all};
+}
+const statsBeforeV5=stats;
+stats=function(){let z=statsBeforeV5(),p=v5PetBonus(),sk=v5.skills;return {dmg:Math.floor(z.dmg*(1+(sk.might||0)*.04+p.atk)),def:Math.floor(z.def*(1+(sk.fortitude||0)*.05+p.def))}};
+const xpBeforeV5=xp;
+xp=function(n){let old=s.level;xpBeforeV5(n);let gained=s.level-old;if(gained>0){v5.skillPoints+=gained;write('Gained '+gained+' skill point'+(gained>1?'s':'')+'.')}};
+const rewardBeforeV5=reward;
+reward=function(){let e=data();rewardBeforeV5();let key=e.name;if(!v5.collections.monsters.includes(key))v5.collections.monsters.push(key);if(e.boss&&!v5.collections.monsters.includes('Boss: '+key))v5.collections.monsters.push('Boss: '+key);v5.discovered=v5Worlds.filter(w=>s.stage>=w.stage).map(w=>w.name);save(true)};
+function v5Info(t){systemInfo(t)}
+function v5AddPet(p){if(v5PetOwned(p[0]))return false;v5.petRoster.push(p[0]);v5.petLevels[p[0]]=1;if(!v5.collections.pets.includes(p[0]))v5.collections.pets.push(p[0]);write('New companion joined: '+p[0]+'!');return true}
+function v5RenderWorlds(){
+ let c=$('tabContent');c.innerHTML='';
+ v5Info('Explore ten handcrafted regions. Each world unlocks through your main stage and has its own guardian reward. This expansion adds world discovery without replacing your existing stage progression.');
+ v5Worlds.forEach((w,i)=>{let unlocked=s.stage>=w.stage,dis=v5.discovered.includes(w.name);row(w.icon+' '+w.name,w.desc+' · Unlock stage '+w.stage+' · '+(dis?'Discovered':'Undiscovered'),unlocked?(dis?'DISCOVERED':'DISCOVER'):'LOCKED',()=>{if(!unlocked)return;if(!v5.discovered.includes(w.name)){v5.discovered.push(w.name);if(!v5.collections.regions.includes(w.name))v5.collections.regions.push(w.name);s.gold+=w.gold;write('Discovered '+w.name+'! +'+fmt(w.gold)+' gold.')}render();save(true)},!unlocked||dis)});
+ let day=new Date().toISOString().slice(0,10);if(v5.worldBossDay!==day){v5.worldBossDay=day;v5.worldBossClaimed=false}
+ let world=[...v5Worlds].reverse().find(w=>s.stage>=w.stage)||v5Worlds[0],difficulty=Math.floor(90*Math.pow(1.34,Math.max(0,world.stage-1))),power=stats().dmg+stats().def;
+ v5Info('Current guardian: '+world.boss+' · Suggested power '+fmt(difficulty)+'. Daily guardian challenge can be claimed once per local day.');
+ row('👑 World Guardian: '+world.boss,'Reward: '+fmt(world.gold)+' gold · '+world.shards+' shards · Power '+fmt(power)+' / '+fmt(difficulty),v5.worldBossClaimed?'CLAIMED TODAY':'CHALLENGE',()=>{if(v5.worldBossClaimed||power<difficulty)return;v5.worldBossClaimed=true;s.gold+=world.gold;s.shards+=world.shards;s.materials.essence+=2;v5.worldBossWins[world.name]=(v5.worldBossWins[world.name]||0)+1;v5.collections.monsters.push('World Guardian: '+world.boss);write('World guardian defeated: '+world.boss+'!');render();save(true)},v5.worldBossClaimed||power<difficulty);
+}
+function v5RenderSkillTree(){
+ let c=$('tabContent');c.innerHTML='';
+ v5Info('Spend permanent skill points earned from every level gained. Skill points and upgrades survive rebirth. Choose your build carefully; each node has 20 ranks.');
+ v5Info('Available skill points: '+v5.skillPoints);
+ const nodes=[['might','Might','+4% attack per rank'],['fortitude','Fortitude','+5% defense per rank'],['precision','Precision','+2% critical chance per rank'],['fortune','Fortune','+3% gold and drop rewards per rank'],['delver','Delver','+4% dungeon rewards per rank']];
+ nodes.forEach(([id,n,desc])=>{let lv=v5.skills[id]||0,cost=lv<5?1:lv<12?2:3;row(n+' · Rank '+lv+'/20',desc+' · Next rank costs '+cost+' points','UPGRADE',()=>{if(v5.skillPoints<cost||lv>=20)return;v5.skillPoints-=cost;v5.skills[id]=lv+1;write(n+' upgraded to rank '+(lv+1)+'.');render();save(true)},v5.skillPoints<cost||lv>=20)});
+}
+function v5RenderPets(){
+ let c=$('tabContent');c.innerHTML='';
+ v5Info('Ten new companions join your existing pet system. Unlock them with shards, level them with gold, and evolve them at level 10 for a stronger passive bonus. Your original pets remain available in your save.');
+ v5Pets.forEach((p,i)=>{let owned=v5PetOwned(p[0]),lv=v5.petLevels[p[0]]||1,cost=120+ i*55+(lv-1)*180,evolved=!!v5.petEvolved[p[0]],type=p[2],bonus=(p[3]*(1+(lv-1)*.08+(evolved?1.2:0))*100).toFixed(1);let desc=p[1]+' '+type+' passive · '+bonus+'%'+(owned?' · Level '+lv+(evolved?' · Evolved':''):' · Unlock with '+(3+i)+' shards');let label=!owned?'UNLOCK · '+(3+i)+' shards':evolved?'MAX EVOLUTION':lv<10?'LEVEL UP · '+fmt(cost):'EVOLVE · 8 shards';row(p[1]+' '+p[0],desc,label,()=>{if(!owned){let price=3+i;if(s.shards<price)return;s.shards-=price;v5AddPet(p)}else if(!evolved&&lv<10){if(s.gold<cost)return;s.gold-=cost;v5.petLevels[p[0]]=lv+1;write(p[0]+' reached level '+(lv+1)+'.')}else if(!evolved&&s.shards>=8){s.shards-=8;v5.petEvolved[p[0]]=true;write(p[0]+' evolved! Passive power increased.')}render();save(true)},!owned?s.shards<3+i:evolved||(lv<10?s.gold<cost:s.shards<8))});
+ let b=v5PetBonus();v5Info('New companion roster: '+v5.petRoster.length+'/10 · Current passive bonus: '+(b.atk*100).toFixed(1)+'% attack · '+(b.def*100).toFixed(1)+'% defense.');
+}
+function v5RenderExpeditions(){
+ let c=$('tabContent');c.innerHTML='';
+ v5Info('Send an owned companion on an expedition. Expeditions resolve after a real-time duration and reward gold, materials, shards, and occasional equipment. One expedition can run at a time.');
+ let active=v5.expeditions.find(x=>!x.claimed),now=Date.now();
+ if(active){let left=Math.max(0,active.ends-now);row('Expedition in progress',active.name+' · '+(left?Math.ceil(left/60000)+' minutes remaining':'Ready to claim'),left?'IN PROGRESS':'CLAIM',()=>{if(Date.now()<active.ends)return;active.claimed=true;s.gold+=active.gold;s.materials.wood+=active.wood;s.materials.ore+=active.ore;s.shards+=active.shards;if(Math.random()<.25){let pool=gearCatalogV4.filter(g=>['Rare','Epic'].includes(g.rarity));grantGearV4(pool[Math.floor(Math.random()*pool.length)])}write('Expedition returned with rewards!');render();save(true)},left>0)}
+ else{[['Forest Supply Run',30,240,8,0,1],['Crystal Cavern Survey',60,650,0,12,2],['Forgotten Relic Hunt',120,1800,10,18,5]].forEach(([name,min,gold,wood,ore,shards],i)=>row(name,min+' minute expedition · '+gold+' gold · '+wood+' wood · '+ore+' ore · '+shards+' shards','SEND',()=>{if(!v5.petRoster.length){$('combatMsg').textContent='Unlock one of the new companions first.';return}v5.expeditions.push({id:v5.expeditionSerial++,name,ends:Date.now()+min*60000,gold,wood,ore,shards,claimed:false});write('Expedition started: '+name+'.');render();save(true)},!v5.petRoster.length))}
+ v5Info('Expeditions continue while the game is closed. Rewards are granted when you return and claim the completed expedition.');
+}
+function v5RenderCollection(){
+ let c=$('tabContent');c.innerHTML='';
+ v5Info('Your adventure collection records discovered regions, defeated monster types, new companions and acquired equipment. Collection milestones grant permanent rewards.');
+ let groups=[['Regions',v5.collections.regions,10],['Monsters & guardians',v5.collections.monsters,40],['Companions',v5.collections.pets,10],['Gear pieces',v5.collections.gear,30]];
+ groups.forEach(([name,arr,target])=>{let count=arr.length,claimed=v5.achievements.includes('collection:'+name);row(name,count+' / '+target+' discovered',count>=target?(claimed?'REWARD CLAIMED':'CLAIM MILESTONE'):'IN PROGRESS',()=>{if(count<target||claimed)return;v5.achievements.push('collection:'+name);s.shards+=10;s.gold+=1000;write(name+' collection milestone claimed!');render();save(true)},count<target||claimed)});
+ groups.forEach(([name,arr])=>{let shown=arr.slice(-12);v5Info(name+': '+(shown.length?shown.join(' · '):'Nothing recorded yet'))});
+}
+function v5RenderAchievements(){
+ let c=$('tabContent');c.innerHTML='';
+ const tasks=[['First Steps','Reach stage 10',()=>s.stage>=10,150,2],['World Walker','Discover 3 regions',()=>v5.collections.regions.length>=3,800,5],['World Conqueror','Discover all 10 regions',()=>v5.collections.regions.length>=10,12000,20],['Companion Keeper','Unlock 5 new companions',()=>v5.petRoster.length>=5,1500,8],['Beast Tamer','Evolve any companion',()=>Object.values(v5.petEvolved).some(Boolean),2000,10],['Tower Veteran','Clear 25 tower floors',()=>s.dungeonWins>=25,3500,12],['Master Adventurer','Reach level 50',()=>s.level>=50,5000,15],['Guardian Slayer','Defeat 5 world guardians',()=>Object.values(v5.worldBossWins).reduce((a,b)=>a+b,0)>=5,7000,18]];
+ v5Info('One-time milestones across your entire offline adventure. Rewards are permanent and saved locally.');
+ tasks.forEach(([name,desc,check,gold,shards])=>{let done=!!check(),claimed=v5.achievements.includes('achievement:'+name);row(name,desc+' · Reward '+fmt(gold)+' gold + '+shards+' shards',claimed?'CLAIMED':done?'CLAIM':'LOCKED',()=>{if(!done||claimed)return;v5.achievements.push('achievement:'+name);s.gold+=gold;s.shards+=shards;write('Achievement claimed: '+name+'.');render();save(true)},!done||claimed)});
+}
+const renderBeforeV5=renderTab;
+renderTab=function(){
+ if(s.tab==='worlds'){v5RenderWorlds();return}
+ if(s.tab==='skilltree'){v5RenderSkillTree();return}
+ if(s.tab==='pets'){v5RenderPets();return}
+ if(s.tab==='expeditions'){v5RenderExpeditions();return}
+ if(s.tab==='collection'){v5RenderCollection();return}
+ if(s.tab==='achievements'){v5RenderAchievements();return}
+ renderBeforeV5();
+};
+
 
 load();gatherOffline();makeEnemy();render();setInterval(()=>{if(s.auto&&s.hp>0){strike();if(Math.random()<.23)enemyTurn()}},1050);setInterval(()=>{if(s.hp>0&&s.hp<s.maxHp)s.hp=Math.min(s.maxHp,s.hp+1);if(s.gatherRunning){gatherOnce(10);s.gatherLast=Date.now()}render()},10000);setInterval(()=>{s.gatherLast=Date.now();save(true)},60000);setInterval(()=>updateGatherIndicator(),200);setInterval(()=>save(true),20000);addEventListener('beforeunload',()=>save(true));
 })();
