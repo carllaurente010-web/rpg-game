@@ -415,7 +415,7 @@ const v6Worlds=[
 ];
 v5Worlds.push(...v6Worlds);
 const xpBeforeV6=xp;
-xp=function(n){xpBeforeV6(n);if(s.level>500){s.level=500;s.xp=Math.min(s.xp,14999)}};
+xp=function(n){let before=s.level;xpBeforeV6(n);if(s.level>500){let excess=s.level-500;v5.skillPoints=Math.max(0,v5.skillPoints-excess);s.level=500;s.xp=0}else if(before>=500){s.level=500;s.xp=0}};
 const petBonusBeforeV6=v5PetBonus;
 v5PetBonus=function(){let p=petBonusBeforeV6();let extra=0;v6.awakenedPets.forEach(n=>{let pet=v5Pets.find(x=>x[0]===n);if(pet)extra+=pet[3]*.9});return {atk:p.atk+extra,def:p.def+extra,crit:p.crit+extra*.5}};
 const gearStatsBeforeV6=gearStatsV4;
@@ -449,7 +449,7 @@ function v6RenderTower(){
  let c=$('tabContent');c.innerHTML='';
  let floor=Math.min(500,Math.max(1,s.dungeonFloor)),need=Math.floor(30*Math.pow(1.31,floor-1)),power=v6Power(),boss=floor%10===0;
  v6Info('Eternal Tower expands the Abyssal Tower into a 500-floor endgame challenge. Bosses appear every 10 floors. Your previous floor progress is preserved.');
- row('Eternal Tower · Floor '+floor,'Suggested power '+fmt(need)+' · Best floor '+Math.max(v6.towerBest,s.dungeonBest)+' · '+(boss?'GUARDIAN FLOOR':'STANDARD FLOOR'),'CHALLENGE',()=>{if(power<need||floor>500)return;let gold=Math.floor(250*floor*(1+(v5.skills.delver||0)*.04));s.gold+=gold;s.shards+=boss?8:3;s.materials.ore+=5+Math.floor(floor/2);s.materials.essence+=boss?6:2;if(boss){v6.aether+=2;s.potions++;write('Eternal Tower guardian defeated! +2 Aether.')}if(Math.random()<(boss?.65:.18)){let pool=gearCatalogV4.filter(g=>['Epic','Legendary','Mythic'].includes(g.rarity));let base=pool[Math.floor(Math.random()*pool.length)];grantGearV4(base)}s.dungeonWins++;s.dungeonBest=Math.max(s.dungeonBest,floor);v6.towerBest=Math.max(v6.towerBest,floor);s.dungeonFloor=Math.min(500,floor+1);write('Eternal Tower floor '+floor+' cleared. +'+fmt(gold)+' gold.');render();save(true)},power<need||floor>=500);
+ row('Eternal Tower · Floor '+floor,'Suggested power '+fmt(need)+' · Best floor '+Math.max(v6.towerBest,s.dungeonBest)+' · '+(boss?'GUARDIAN FLOOR':'STANDARD FLOOR'),'CHALLENGE',()=>{if(power<need||floor>500)return;let gold=Math.floor(250*floor*(1+(v5.skills.delver||0)*.04));s.gold+=gold;s.shards+=boss?8:3;s.materials.ore+=5+Math.floor(floor/2);s.materials.essence+=boss?6:2;if(boss){v6.aether+=2;s.potions++;write('Eternal Tower guardian defeated! +2 Aether.')}if(Math.random()<(boss?.65:.18)){let pool=gearCatalogV4.filter(g=>['Epic','Legendary','Mythic'].includes(g.rarity));let base=pool[Math.floor(Math.random()*pool.length)];grantGearV4(base)}s.dungeonWins++;s.dungeonBest=Math.max(s.dungeonBest,floor);v6.towerBest=Math.max(v6.towerBest,floor);s.dungeonFloor=Math.min(500,floor+1);write('Eternal Tower floor '+floor+' cleared. +'+fmt(gold)+' gold.');render();save(true)},power<need||floor>500);
  row('Tower completion','Floor '+Math.max(v6.towerBest,s.dungeonBest)+' / 500','RECORD',()=>{},true);
  row('Tower milestone reward','Every 50 floors grants 10 Aether and 25 shards. Current floor '+Math.max(v6.towerBest,s.dungeonBest),'CLAIM',()=>{let best=Math.max(v6.towerBest,s.dungeonBest),milestone=Math.floor(best/50)*50,key='tower:'+milestone;if(milestone>0&&!v6.trialClaims.includes(key)){v6.trialClaims.push(key);v6.aether+=10;s.shards+=25;write('Tower milestone '+milestone+' claimed!');render();save(true)}},Math.floor(Math.max(v6.towerBest,s.dungeonBest)/50)===0||v6.trialClaims.includes('tower:'+Math.floor(Math.max(v6.towerBest,s.dungeonBest)/50)*50));
 }
@@ -473,6 +473,6 @@ const strikeBeforeV6=strike;
 strike=function(mult=1){if(v6.specialization==='Arcanist'&&s.energy>=80)mult*=1.12;strikeBeforeV6(mult)};
 
 
-load();gatherOffline();makeEnemy();render();setInterval(()=>{if(s.auto&&s.hp>0){strike();if(Math.random()<.23)enemyTurn()}},1050);setInterval(()=>{if(s.hp>0&&s.hp<s.maxHp)s.hp=Math.min(s.maxHp,s.hp+1);if(s.gatherRunning){gatherOnce(10);s.gatherLast=Date.now()}render()},10000);setInterval(()=>{s.gatherLast=Date.now();save(true)},60000);setInterval(()=>updateGatherIndicator(),200);setInterval(()=>save(true),20000);addEventListener('beforeunload',()=>save(true));
+load();if(s.level>500){s.level=500;s.xp=0}if(s.dungeonFloor>500)s.dungeonFloor=500;gatherOffline();makeEnemy();render();setInterval(()=>{if(s.auto&&s.hp>0){strike();if(Math.random()<.23)enemyTurn()}},1050);setInterval(()=>{if(s.hp>0&&s.hp<s.maxHp)s.hp=Math.min(s.maxHp,s.hp+1);if(s.gatherRunning){gatherOnce(10);s.gatherLast=Date.now()}render()},10000);setInterval(()=>{s.gatherLast=Date.now();save(true)},60000);setInterval(()=>updateGatherIndicator(),200);setInterval(()=>save(true),20000);addEventListener('beforeunload',()=>save(true));
 })();
 </script></body></html>
