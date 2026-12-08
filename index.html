@@ -258,7 +258,7 @@ function renderV4Dungeon(){
  row('Abyssal Tower · Floor '+f,'Recommended power '+fmt(need)+' · Best floor '+s.dungeonBest,'CHALLENGE',()=>{
   if(power<need){$('combatMsg').textContent='Your power is too low for this floor. Improve gear and enhancement.';return}
   let bossFloor=f%5===0,base=gearCatalogV4.filter(g=>g.rarity!=='Common'&&g.rarity!=='Uncommon');
-  s.gold+=Math.floor(140*f);s.shards+=bossFloor?5:2;s.materials.ore+=3+Math.floor(f/3);s.materials.essence+=bossFloor?3:1;s.dungeonWins++;s.dungeonBest=Math.max(s.dungeonBest,f);s.dungeonFloor++;
+  s.gold+=Math.floor(140*f*(1+(v5.skills.delver||0)*.04));s.shards+=Math.floor((bossFloor?5:2)*(1+(v5.skills.delver||0)*.04));s.materials.ore+=3+Math.floor(f/3);s.materials.essence+=bossFloor?3:1;s.dungeonWins++;s.dungeonBest=Math.max(s.dungeonBest,f);s.dungeonFloor++;
   if(Math.random()<(bossFloor?.72:.22)){let pool=base.filter(g=>rarityWeightV4[g.rarity]<=Math.min(3.2,1.1+f/12));grantGearV4(pool[Math.floor(Math.random()*pool.length)])}
   if(bossFloor){s.worldBossWins++;s.potions++;write('Abyssal floor boss defeated! Bonus shards and potion earned.')}
   write('Abyssal Tower floor cleared.');render();save(true);
@@ -319,6 +319,10 @@ const v5Pets=[
 ];
 const v5MonsterNames=['Mossling','Wild Boar','Cave Bat','Stone Golem','Ember Wolf','Young Drake','Void Knight','Ash Titan'];
 const v5BossNames=v5Worlds.map(w=>w.boss);
+const grantGearBeforeV5=grantGearV4;
+grantGearV4=function(base){let g=grantGearBeforeV5(base);if(!v5.collections.gear.includes(g.name))v5.collections.gear.push(g.name);return g};
+const strikeBeforeV5=strike;
+strike=function(mult=1){let critChance=Math.min(.35,(v5.skills.precision||0)*.02+v5PetBonus().crit);if(Math.random()<critChance){strikeBeforeV5(mult*2);$('combatMsg').textContent='CRITICAL HIT!';}else strikeBeforeV5(mult)};
 function v5PetOwned(n){return v5.petRoster.includes(n)}
 function v5PetBonus(){
  let a=0,d=0,crit=0,all=0;
@@ -330,7 +334,7 @@ stats=function(){let z=statsBeforeV5(),p=v5PetBonus(),sk=v5.skills;return {dmg:M
 const xpBeforeV5=xp;
 xp=function(n){let old=s.level;xpBeforeV5(n);let gained=s.level-old;if(gained>0){v5.skillPoints+=gained;write('Gained '+gained+' skill point'+(gained>1?'s':'')+'.')}};
 const rewardBeforeV5=reward;
-reward=function(){let e=data();rewardBeforeV5();let key=e.name;if(!v5.collections.monsters.includes(key))v5.collections.monsters.push(key);if(e.boss&&!v5.collections.monsters.includes('Boss: '+key))v5.collections.monsters.push('Boss: '+key);v5.discovered=v5Worlds.filter(w=>s.stage>=w.stage).map(w=>w.name);save(true)};
+reward=function(){let e=data(),before=s.gold;rewardBeforeV5();let bonus=Math.floor(e.gold*(v5.skills.fortune||0)*.03);s.gold+=bonus;if(bonus)write('Fortune skill bonus: +'+fmt(bonus)+' gold.');let key=e.name;if(!v5.collections.monsters.includes(key))v5.collections.monsters.push(key);if(e.boss&&!v5.collections.monsters.includes('Boss: '+key))v5.collections.monsters.push('Boss: '+key);v5.discovered=v5Worlds.filter(w=>s.stage>=w.stage).map(w=>w.name);save(true)};
 function v5Info(t){systemInfo(t)}
 function v5AddPet(p){if(v5PetOwned(p[0]))return false;v5.petRoster.push(p[0]);v5.petLevels[p[0]]=1;if(!v5.collections.pets.includes(p[0]))v5.collections.pets.push(p[0]);write('New companion joined: '+p[0]+'!');return true}
 function v5RenderWorlds(){
