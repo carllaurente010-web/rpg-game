@@ -455,7 +455,7 @@ function v6RenderTower(){
 }
 function v6RenderEquipment(){
  renderV4Equipment();
- gearSlotsV4.forEach(([slot,label])=>{let g=s.gearSlots[slot];if(!g)return;let costA=5,costS=20,costE=8;row('Awaken '+g.name,'Requires enhancement +20 · '+costS+' shards · '+costE+' essence · '+costA+' Aether',g.awakened?'AWAKENED':'AWAKEN GEAR',()=>{if(g.awakened||g.enhance<20||s.shards<costS||s.materials.essence<costE||v6.aether<costA)return;s.shards-=costS;s.materials.essence-=costE;v6.aether-=costA;g.awakened=true;v6.awakenedGear++;write(g.name+' awakened!');render();save(true)},!!g.awakened||g.enhance<20||s.shards<costS||s.materials.essence<costE||v6.aether<costA)});
+ gearSlotsV4.forEach(([slot,label])=>{let g=s.gearSlots[slot];if(!g)return;let costA=5,costS=20,costE=8;row('Awaken '+g.name,'Requires enhancement +20 · '+costS+' shards · '+costE+' essence · '+costA+' Aether',g.awakened?'AWAKENED':'AWAKEN GEAR',()=>{if(g.awakened||g.enhance<20||s.shards<costS||s.materials.essence<costE||v6.aether<costA)return;s.shards-=costS;s.materials.essence-=costE;v6.aether-=costA;g.awakened=true;v6.awakenedGear++;write(g.name+' awakened!');render();save(true)},!!g.awakened||g.enhance<20||s.shards<costS||s.materials.essence<costE||v6.aether<costA);
 });
 }
 const renderBeforeV6=renderTab;
