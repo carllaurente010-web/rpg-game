@@ -718,6 +718,11 @@ gatherOnce=function(sec=10){let old=s.gatherTotal;v11GatherBefore(sec);let n=s.g
 const v11RewardBefore=reward;
 reward=function(){let old=s.gold;v11RewardBefore();let bonus=Math.floor((s.gold-old)*(v11.rebirth.gold||0)*.03);if(bonus)s.gold+=bonus};
 
+
+const v11AwakeningStatsBefore=stats;
+stats=function(){let z=v11AwakeningStatsBefore(),a=0,d=0;v11Pets.forEach(p=>{if(!v5PetOwned(p[0])||!v11.petEvolved[p[0]])return;let b=p[3]*.35;if(p[2]==='attack')a+=b;else if(p[2]==='defense')d+=b;else if(p[2]==='all'){a+=b;d+=b}else if(p[2]==='critical')a+=b*.75});return {dmg:Math.floor(z.dmg*(1+a)),def:Math.floor(z.def*(1+d))}};
+const v11FortuneStrikeBefore=strike;
+strike=function(mult=1){if(v11.spec==='Arcanist'&&s.energy>=80){s.energy-=20;mult*=1.18}v11FortuneStrikeBefore(mult)};
 load();Object.assign(v5,s.v5||{});Object.assign(v10,s.v10||{});s.v10=v10;Object.assign(v11,s.v11||{});s.v11=v11;s.v5=v5;Object.assign(v6,s.v6||{});s.v6=v6;Object.assign(v7,s.v7||{});s.v7=v7;v7.favor=v7.favor||0;v7.blessings=v7.blessings||{};v7.gauntletFloor=v7.gauntletFloor||1;v7.gauntletBest=v7.gauntletBest||0;v7.raidReadyAt=v7.raidReadyAt||0;if(s.level>1000){s.level=1000;s.xp=0}if(s.dungeonFloor>500)s.dungeonFloor=500;gatherOffline();makeEnemy();render();setInterval(()=>{if(s.auto&&s.hp>0){strike();if(Math.random()<.23)enemyTurn()}},1050);setInterval(()=>{if(s.hp>0&&s.hp<s.maxHp)s.hp=Math.min(s.maxHp,s.hp+1);if(s.gatherRunning){gatherOnce(10);s.gatherLast=Date.now()}render()},10000);setInterval(()=>{s.gatherLast=Date.now();save(true)},60000);setInterval(()=>updateGatherIndicator(),200);setInterval(()=>save(true),20000);addEventListener('beforeunload',()=>save(true));
 })();
 </script></body></html>
