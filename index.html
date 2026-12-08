@@ -5,12 +5,12 @@
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#263d5d 0,#0b1423 48%,#070c15 100%);color:var(--text);font:14px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}header{position:sticky;top:0;z-index:10;text-align:center;padding:14px 12px;background:#08111feF;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}h1{margin:0;color:var(--gold);font-size:22px;letter-spacing:2px}header small{color:var(--muted)}.wrap{max-width:1050px;margin:auto;padding:12px;display:grid;gap:11px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stat,.card{background:linear-gradient(145deg,#17263a,#0f1929);border:1px solid var(--line);border-radius:15px;padding:12px;box-shadow:0 9px 24px #0004}.stat span{display:block;color:var(--muted);font-size:11px}.stat b{color:var(--gold);font-size:18px}.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:11px}.card h2{font-size:15px;margin:0 0 10px;color:var(--cyan);display:flex;justify-content:space-between;align-items:center}.arena{min-height:240px;text-align:center;padding:15px;border-radius:12px;background:radial-gradient(circle at 50% 40%,#304966,#121e30 72%);display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;overflow:hidden}.arena:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent,#ffffff08,transparent);pointer-events:none}.monster{font-size:68px;filter:drop-shadow(0 8px 9px #0009);animation:float 2.4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-8px) scale(1.03)}}.name{font-weight:850;font-size:19px}.muted{color:var(--muted);font-size:12px}.bar{height:12px;background:#070d16;border:1px solid #344a66;border-radius:30px;overflow:hidden;width:100%;margin:6px 0}.fill{height:100%;background:linear-gradient(90deg,#e34e5e,#ff9b70);transition:width .2s}.xp{background:linear-gradient(90deg,#36b6c7,#8be7cf)}.energy{background:linear-gradient(90deg,#9270e8,#d3a0ff)}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}button{border:1px solid #526b8b;background:linear-gradient(180deg,#344e6c,#20334b);color:white;border-radius:10px;padding:10px 9px;font-weight:750;font-size:12px;min-height:40px;cursor:pointer}button:active{transform:scale(.98)}button.gold{background:linear-gradient(180deg,#f5d080,#b78032);color:#241807;border:0}button:disabled{opacity:.4;cursor:not-allowed}.tabs{display:flex;gap:6px;overflow:auto;padding-bottom:3px}.tabs button{flex:1;white-space:nowrap}.tabs button.active{border-color:var(--gold);background:#453a27;color:var(--gold)}.tabs button.gather-tab{background:linear-gradient(180deg,#4c7548,#24452d);border:1px solid #a3d58b;color:#f2ffe8;font-weight:900;box-shadow:0 0 0 1px #8bc87855,0 0 12px #76bd5b33}.list{display:grid;gap:7px}.item{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);padding:10px;border-radius:10px}.item b{display:block;font-size:13px}.item small{display:block;color:var(--muted);font-size:11px;margin-top:2px}.item button{min-width:100px}.log{height:105px;overflow:auto;color:var(--muted);font-size:11px;line-height:1.6}.log div{padding:2px 0;border-bottom:1px solid #ffffff0c}.pill{display:inline-block;padding:3px 7px;border-radius:20px;background:#31435b;color:#c8d8ec;font-size:10px}.boss{color:#ffb0a7}.notice{color:var(--green);font-size:12px;min-height:17px;margin-top:4px}.footer{text-align:center;color:var(--muted);font-size:10px;padding:3px 0 18px}.tools{display:flex;gap:6px}.tools button{min-height:30px;padding:5px 8px}
 @media(max-width:680px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.stat b{font-size:16px}.wrap{padding:9px}.card{padding:10px}.actions button{font-size:11px;padding:9px 5px}}
 .tabs{flex-wrap:wrap}.tabs button{flex:0 0 auto}.rarity{font-weight:800;color:var(--gold)}.system-note{padding:9px;border:1px solid var(--line);border-radius:10px;background:#0c1726;color:var(--muted);font-size:12px;line-height:1.5}.gather-meter{padding:13px;border:1px solid #54794b;border-radius:13px;background:linear-gradient(145deg,#182f25,#0c1c1a);display:grid;gap:8px}.gather-meter .meter-title{display:flex;justify-content:space-between;gap:8px;align-items:center;font-weight:850}.gather-meter .meter-status{font-size:11px;color:#a8d99b}.gather-meter .bar{height:15px;margin:0;border-color:#52704c;background:#09140f}.gather-meter .fill{background:linear-gradient(90deg,#4b9b58,#b4e77c);box-shadow:0 0 12px #8ad66c88}.gather-meter .meter-foot{display:flex;justify-content:space-between;gap:8px;color:#b8cdb7;font-size:11px}</style></head><body>
-<header><h1>REALM OF EMBERS</h1><small>VERSION 6.0 · ETERNAL ASCENSION · Offline adventure</small></header>
+<header><h1>REALM OF EMBERS</h1><small>VERSION 7.0 · THE LOST GODS · Offline adventure</small></header>
 <main class="wrap">
 <section class="stats"><div class="stat"><span>GOLD</span><b id="gold">0</b></div><div class="stat"><span>PLAYER LEVEL</span><b id="level">1</b></div><div class="stat"><span>POWER</span><b id="power">5</b></div><div class="stat"><span>STAGE</span><b id="stageTop">1</b></div></section>
 <section class="layout"><div class="card"><h2><span>⚔ Battle Arena</span><span class="pill" id="area">Greenwood</span></h2><div class="arena"><div class="pill" id="enemyType">NORMAL ENEMY</div><div class="monster" id="monster">🟢</div><div class="name" id="enemyName">Mossling</div><div class="muted" id="enemyInfo">A creature of the old forest</div><div class="bar"><div class="fill" id="enemyBar"></div></div><div class="muted" id="enemyHp">20 / 20 HP</div><div class="notice" id="combatMsg"></div></div><div class="row" style="margin-top:9px"><span class="muted">EXP</span><b id="xpText">0 / 25</b></div><div class="bar"><div class="fill xp" id="xpBar"></div></div><div class="row"><span class="muted">Skill energy</span><b id="energyText">0 / 100</b></div><div class="bar"><div class="fill energy" id="energyBar"></div></div><div class="actions"><button class="gold" id="attackBtn">⚔ Attack</button><button id="skillBtn">✦ Power Strike</button><button id="autoBtn">Auto: ON</button></div></div>
 <div class="card"><h2>🧙 Adventurer</h2><div class="item"><div><b>Weapon</b><small id="weaponName">Worn Training Sword</small></div><b id="weaponDmg">+0 ATK</b></div><div class="item"><div><b>Armor</b><small id="armorName">Traveler Clothes</small></div><b id="armorDef">+0 DEF</b></div><div class="item"><div><b>Total damage</b><small>Per normal hit</small></div><b id="damage">5</b></div><div class="item"><div><b>Defense</b><small>Reduces enemy damage</small></div><b id="defense">0</b></div><div class="item"><div><b>Monster defeats</b><small>Lifetime total</small></div><b id="kills">0</b></div><div class="item"><div><b>Boss victories</b><small>Major milestones</small></div><b id="bossKills">0</b></div><div class="item"><div><b>Health</b><small id="healthText">100 / 100</small></div><b id="potions">0 potions</b></div></div></section>
-<section class="card"><div class="tabs"><button class="gather-tab" data-tab="gathering">🌲 GATHERING</button><button class="active" data-tab="upgrades">Upgrades</button><button data-tab="equipment">Equipment</button><button data-tab="skills">Skills</button><button data-tab="areas">Regions</button><button data-tab="quests">Quests</button><button data-tab="classes">Classes</button><button data-tab="pets">Pets</button><button data-tab="dungeon">Dungeons</button><button data-tab="crafting">Crafting</button><button data-tab="rebirth">Rebirth</button><button data-tab="map">World Map</button><button data-tab="daily">Daily</button><button data-tab="bosses">Boss Codex</button><button data-tab="market">Merchant</button><button data-tab="worlds">Worlds</button><button data-tab="skilltree">Skill Tree</button><button data-tab="expeditions">Expeditions</button><button data-tab="collection">Collection</button><button data-tab="achievements">Achievements</button><button data-tab="ascension">Ascension</button><button data-tab="trials">Ancient Trials</button><button data-tab="awakening">Pet Awakening</button></div><div id="tabContent" class="list" style="padding-top:11px"></div></section>
+<section class="card"><div class="tabs"><button class="gather-tab" data-tab="gathering">🌲 GATHERING</button><button class="active" data-tab="upgrades">Upgrades</button><button data-tab="equipment">Equipment</button><button data-tab="skills">Skills</button><button data-tab="areas">Regions</button><button data-tab="quests">Quests</button><button data-tab="classes">Classes</button><button data-tab="pets">Pets</button><button data-tab="dungeon">Dungeons</button><button data-tab="crafting">Crafting</button><button data-tab="rebirth">Rebirth</button><button data-tab="map">World Map</button><button data-tab="daily">Daily</button><button data-tab="bosses">Boss Codex</button><button data-tab="market">Merchant</button><button data-tab="worlds">Worlds</button><button data-tab="skilltree">Skill Tree</button><button data-tab="expeditions">Expeditions</button><button data-tab="collection">Collection</button><button data-tab="achievements">Achievements</button><button data-tab="ascension">Ascension</button><button data-tab="trials">Ancient Trials</button><button data-tab="awakening">Pet Awakening</button><button data-tab="gods">Gods</button><button data-tab="godraid">God Raid</button><button data-tab="gauntlet">Gauntlet</button></div><div id="tabContent" class="list" style="padding-top:11px"></div></section>
 <section class="card"><h2><span>📜 Adventure Log</span><span class="tools"><button id="saveBtn">Save</button><button id="exportBtn">Export</button><button id="importBtn">Import</button><button id="resetBtn">Reset</button></span></h2><div class="log" id="log"></div></section><div class="footer">Autosaves locally · Offline single player · Your save stays in this browser</div>
 </main>
 <script>
@@ -473,6 +473,90 @@ const strikeBeforeV6=strike;
 strike=function(mult=1){if(v6.specialization==='Arcanist'&&s.energy>=80)mult*=1.12;strikeBeforeV6(mult)};
 
 
-load();if(s.level>500){s.level=500;s.xp=0}if(s.dungeonFloor>500)s.dungeonFloor=500;gatherOffline();makeEnemy();render();setInterval(()=>{if(s.auto&&s.hp>0){strike();if(Math.random()<.23)enemyTurn()}},1050);setInterval(()=>{if(s.hp>0&&s.hp<s.maxHp)s.hp=Math.min(s.maxHp,s.hp+1);if(s.gatherRunning){gatherOnce(10);s.gatherLast=Date.now()}render()},10000);setInterval(()=>{s.gatherLast=Date.now();save(true)},60000);setInterval(()=>updateGatherIndicator(),200);setInterval(()=>save(true),20000);addEventListener('beforeunload',()=>save(true));
+
+/* VERSION 7.0 — THE LOST GODS. Additive offline expansion. */
+const v7={...(s.v7||{})};
+v7.favor=v7.favor||0;
+v7.blessings=v7.blessings||{};
+v7.raidReadyAt=v7.raidReadyAt||0;
+v7.gauntletFloor=v7.gauntletFloor||1;
+v7.gauntletBest=v7.gauntletBest||0;
+v7.weeklyClaim=v7.weeklyClaim||'';
+v7.godWins=v7.godWins||{};
+v7.petRoster=v7.petRoster||[];
+v7.s=s.v7||{};
+s.v7=v7;
+const v7Gods=[
+ {id:'solara',name:'Solara, Dawn Mother',icon:'☀️',desc:'Blesses your weapons with radiant force.',stat:'atk',base:.025},
+ {id:'kael',name:'Kael, Iron Sovereign',icon:'⚒️',desc:'Hardens your defenses against powerful foes.',stat:'def',base:.035},
+ {id:'nyx',name:'Nyx, Keeper of Stars',icon:'🌙',desc:'Guides critical strikes and precision.',stat:'crit',base:.012},
+ {id:'verdra',name:'Verdra, Wildheart',icon:'🌿',desc:'Blesses gathering and resource rewards.',stat:'gather',base:.04},
+ {id:'orun',name:'Orun, Lord of Fortune',icon:'🪙',desc:'Increases gold earned from battle.',stat:'gold',base:.04},
+ {id:'aetherion',name:'Aetherion, First Flame',icon:'🔥',desc:'Strengthens all combat attributes.',stat:'all',base:.012}
+];
+const v7NewPets=[
+ ['Sunmane Lion','🦁','attack',.095],['Crystal Stag','💎','defense',.10],['Dusk Raven','🐦‍⬛','critical',.065],
+ ['Solar Koi','🐟','all',.045],['Briar Wolf','🐺','attack',.11],['Cloud Kirin','🦄','defense',.12],
+ ['Prism Butterfly','🦋','critical',.075],['Ancient Treant','🌳','all',.055],['Comet Drake','🐉','attack',.13],['Godling Wisp','✨','all',.065]
+];
+v5Pets.push(...v7NewPets);
+const v7Worlds=[
+ {name:'Sunspire Reach',stage:1500,boss:'Solara’s Avatar',icon:'☀️',desc:'A sunlit empire guarded by the first flame.',gold:700000,shards:320,aether:22},
+ {name:'The Iron Deep',stage:1800,boss:'Orun the Unbroken',icon:'⚒️',desc:'A buried kingdom of living metal.',gold:950000,shards:380,aether:26},
+ {name:'Starfall Expanse',stage:2100,boss:'Nyx Star-Eater',icon:'🌌',desc:'A shattered sky filled with ancient constellations.',gold:1400000,shards:450,aether:30},
+ {name:'Verdant Eternity',stage:2500,boss:'Verdra Prime',icon:'🌳',desc:'A living world where every forest remembers.',gold:2100000,shards:550,aether:36},
+ {name:'Throne of the Lost Gods',stage:3000,boss:'The Forgotten Pantheon',icon:'🏛️',desc:'The final seat of the lost divine pantheon.',gold:3200000,shards:700,aether:45}
+];
+v5Worlds.push(...v7Worlds);
+[
+ {name:'Celestial Circlet',slot:'helmet',rarity:'Celestial',atk:2600,def:3900,set:'Godforged'},
+ {name:'Godforged Aegis',slot:'chest',rarity:'Godforged',atk:2200,def:7200,set:'Godforged'},
+ {name:'Sunfire Gauntlets',slot:'gloves',rarity:'Celestial',atk:5100,def:2600,set:'Godforged'},
+ {name:'Cometstride Boots',slot:'boots',rarity:'Celestial',atk:2900,def:4100,set:'Godforged'},
+ {name:'Eternal Signet',slot:'ring',rarity:'Godforged',atk:6800,def:2800,set:'Godforged'},
+ {name:'Starseer Pendant',slot:'necklace',rarity:'Celestial',atk:4200,def:4200,set:'Godforged'},
+ {name:'Pantheon Bulwark',slot:'shield',rarity:'Godforged',atk:1800,def:8500,set:'Godforged'}
+].forEach(g=>{if(!gearCatalogV4.some(x=>x.name===g.name))gearCatalogV4.push(g)});
+const rarityColorBeforeV7=rarityColorV4;
+rarityColorV4=function(r){return r==='Celestial'?'#75e5ff':r==='Godforged'?'#ffe28a':rarityColorBeforeV7(r)};
+function v7Info(t){systemInfo(t)}
+function v7GodLevel(id){return v7.blessings[id]||0}
+function v7RenderGods(){
+ let c=$('tabContent');c.innerHTML='';
+ v7Info('Six ancient gods offer permanent blessings. Earn Divine Favor from bosses, God Raids and Gauntlet milestones. Blessings are local, permanent and survive rebirth.');
+ v7Info('Divine Favor: '+fmt(v7.favor)+' · Each blessing has 10 ranks.');
+ v7Gods.forEach(g=>{let lv=v7GodLevel(g.id),cost=5+lv*5;row(g.icon+' '+g.name,'Rank '+lv+'/10 · '+g.desc+' · Next rank costs '+cost+' favor',lv>=10?'MAX RANK':'UPGRADE',()=>{if(lv>=10||v7.favor<cost)return;v7.favor-=cost;v7.blessings[g.id]=lv+1;write(g.name+' blessing increased to rank '+(lv+1)+'.');render();save(true)},lv>=10||v7.favor<cost)});
+ v7Info('Collect all six blessings to unlock the Pantheon Crown reward: 100 shards and 20 Aether.');
+ let all=v7Gods.every(g=>v7GodLevel(g.id)>=10);
+ row('Pantheon Crown','Complete all six god blessings · Reward 100 shards + 20 Aether',v7.pantheonClaimed?'CLAIMED':all?'CLAIM':'LOCKED',()=>{if(!all||v7.pantheonClaimed)return;v7.pantheonClaimed=true;s.shards+=100;v7.aether=(v7.aether||0)+20;write('Pantheon Crown reward claimed!');render();save(true)},!all||!!v7.pantheonClaimed);
+}
+function v7RenderRaid(){
+ let c=$('tabContent');c.innerHTML='';
+ let now=Date.now(),left=Math.max(0,v7.raidReadyAt-now),world=[...v7Worlds].reverse().find(w=>s.stage>=w.stage)||v7Worlds[0],power=stats().dmg+stats().def,need=Math.floor(350*Math.pow(1.31,Math.max(0,world.stage/100-1)));
+ v7Info('Challenge a divine avatar in this offline raid. One entry every 20 hours. Your raid reward is generated locally and saved on this device.');
+ row('Pantheon Raid · '+world.boss,'Suggested power '+fmt(need)+' · Your power '+fmt(power),left?'RECOVERING · '+Math.ceil(left/3600000)+'h':'ENTER RAID',()=>{if(left||power<need)return;v7.raidReadyAt=Date.now()+20*3600000;let gold=Math.floor(world.gold*1.8);s.gold+=gold;s.shards+=world.shards*2;s.materials.essence+=25;v7.favor+=12;v7.aether=(v7.aether||0)+5;v7.godWins[world.boss]=(v7.godWins[world.boss]||0)+1;let pool=gearCatalogV4.filter(g=>['Celestial','Godforged'].includes(g.rarity));let drop=pool[Math.floor(Math.random()*pool.length)];if(drop)grantGearV4(drop);write('Pantheon Raid victory! +12 Divine Favor and +5 Aether.');render();save(true)},!!left||power<need);
+ v7Info('Raid rewards include gold, shards, essence, Divine Favor, Aether and a chance at Celestial or Godforged gear.');
+}
+function v7RenderGauntlet(){
+ let c=$('tabContent');c.innerHTML='';
+ let floor=v7.gauntletFloor,need=Math.floor(250*Math.pow(1.29,floor-1)),power=stats().dmg+stats().def,boss=floor%5===0;
+ v7Info('The God Gauntlet is an endless offline challenge with its own saved floor. Enemies scale each round. Every fifth floor is a guardian encounter.');
+ row('God Gauntlet · Floor '+floor,'Suggested power '+fmt(need)+' · Best '+v7.gauntletBest+' · '+(boss?'DIVINE GUARDIAN':'CHALLENGE'),'FIGHT',()=>{if(power<need)return;let gold=Math.floor(500*floor*Math.pow(1.12,Math.floor(floor/10)));s.gold+=gold;s.shards+=boss?12:4;s.materials.essence+=boss?8:2;if(boss){v7.favor+=4;v7.aether=(v7.aether||0)+1;write('Divine guardian defeated! +4 Divine Favor and +1 Aether.')}if(Math.random()<(boss?.55:.12)){let pool=gearCatalogV4.filter(g=>['Celestial','Godforged'].includes(g.rarity));let drop=pool[Math.floor(Math.random()*pool.length)];if(drop)grantGearV4(drop)}v7.gauntletBest=Math.max(v7.gauntletBest,floor);v7.gauntletFloor++;write('God Gauntlet floor '+floor+' cleared.');render();save(true)},power<need);
+ let milestone=Math.floor(v7.gauntletBest/25)*25,key='gauntlet:'+milestone;
+ row('Gauntlet milestone','Best floor '+v7.gauntletBest+' · Next milestone '+(Math.floor(v7.gauntletBest/25)+1)*25,'CLAIM',()=>{if(!milestone||v7.claimedMilestones?.includes(key))return;v7.claimedMilestones=v7.claimedMilestones||[];v7.claimedMilestones.push(key);v7.favor+=10;s.shards+=30;write('Gauntlet milestone reward claimed!');render();save(true)},!milestone||!!v7.claimedMilestones?.includes(key));
+}
+const statsBeforeV7=stats;
+stats=function(){let z=statsBeforeV7(),a=0,d=0,crit=0;v7Gods.forEach(g=>{let n=v7GodLevel(g.id)*g.base;if(g.stat==='atk')a+=n;if(g.stat==='def')d+=n;if(g.stat==='critical')crit+=n;if(g.stat==='all'){a+=n;d+=n}});return {dmg:Math.floor(z.dmg*(1+a)),def:Math.floor(z.def*(1+d))}};
+const rewardBeforeV7=reward;
+reward=function(){let e=data();rewardBeforeV7();if(e.boss){v7.favor+=2;write('Divine Favor +2 for defeating a boss.')}let goldBonus=Math.floor(e.gold*v7GodLevel('orun')*.04);if(goldBonus)s.gold+=goldBonus};
+const renderBeforeV7=renderTab;
+renderTab=function(){
+ if(s.tab==='gods'){v7RenderGods();return}
+ if(s.tab==='godraid'){v7RenderRaid();return}
+ if(s.tab==='gauntlet'){v7RenderGauntlet();return}
+ renderBeforeV7();
+};
+
+load();Object.assign(v7,s.v7||{});s.v7=v7;v7.favor=v7.favor||0;v7.blessings=v7.blessings||{};v7.gauntletFloor=v7.gauntletFloor||1;v7.gauntletBest=v7.gauntletBest||0;v7.raidReadyAt=v7.raidReadyAt||0;if(s.level>500){s.level=500;s.xp=0}if(s.dungeonFloor>500)s.dungeonFloor=500;gatherOffline();makeEnemy();render();setInterval(()=>{if(s.auto&&s.hp>0){strike();if(Math.random()<.23)enemyTurn()}},1050);setInterval(()=>{if(s.hp>0&&s.hp<s.maxHp)s.hp=Math.min(s.maxHp,s.hp+1);if(s.gatherRunning){gatherOnce(10);s.gatherLast=Date.now()}render()},10000);setInterval(()=>{s.gatherLast=Date.now();save(true)},60000);setInterval(()=>updateGatherIndicator(),200);setInterval(()=>save(true),20000);addEventListener('beforeunload',()=>save(true));
 })();
 </script></body></html>
