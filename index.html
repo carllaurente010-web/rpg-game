@@ -10,7 +10,7 @@
 <section class="stats"><div class="stat"><span>GOLD</span><b id="gold">0</b></div><div class="stat"><span>PLAYER LEVEL</span><b id="level">1</b></div><div class="stat"><span>POWER</span><b id="power">5</b></div><div class="stat"><span>STAGE</span><b id="stageTop">1</b></div></section>
 <section class="layout"><div class="card"><h2><span>⚔ Battle Arena</span><span class="pill" id="area">Greenwood</span></h2><div class="arena"><div class="pill" id="enemyType">NORMAL ENEMY</div><div class="monster" id="monster">🟢</div><div class="name" id="enemyName">Mossling</div><div class="muted" id="enemyInfo">A creature of the old forest</div><div class="bar"><div class="fill" id="enemyBar"></div></div><div class="muted" id="enemyHp">20 / 20 HP</div><div class="notice" id="combatMsg"></div></div><div class="row" style="margin-top:9px"><span class="muted">EXP</span><b id="xpText">0 / 25</b></div><div class="bar"><div class="fill xp" id="xpBar"></div></div><div class="row"><span class="muted">Skill energy</span><b id="energyText">0 / 100</b></div><div class="bar"><div class="fill energy" id="energyBar"></div></div><div class="actions"><button class="gold" id="attackBtn">⚔ Attack</button><button id="skillBtn">✦ Power Strike</button><button id="autoBtn">Auto: ON</button></div></div>
 <div class="card"><h2>🧙 Adventurer</h2><div class="item"><div><b>Weapon</b><small id="weaponName">Worn Training Sword</small></div><b id="weaponDmg">+0 ATK</b></div><div class="item"><div><b>Armor</b><small id="armorName">Traveler Clothes</small></div><b id="armorDef">+0 DEF</b></div><div class="item"><div><b>Total damage</b><small>Per normal hit</small></div><b id="damage">5</b></div><div class="item"><div><b>Defense</b><small>Reduces enemy damage</small></div><b id="defense">0</b></div><div class="item"><div><b>Monster defeats</b><small>Lifetime total</small></div><b id="kills">0</b></div><div class="item"><div><b>Boss victories</b><small>Major milestones</small></div><b id="bossKills">0</b></div><div class="item"><div><b>Health</b><small id="healthText">100 / 100</small></div><b id="potions">0 potions</b></div></div></section>
-<section class="card"><div class="tabs"><button class="active" data-tab="upgrades">Upgrades</button><button data-tab="equipment">Equipment</button><button data-tab="skills">Skills</button><button data-tab="areas">Regions</button><button data-tab="quests">Quests</button><button data-tab="classes">Classes</button><button data-tab="pets">Pets</button><button data-tab="dungeon">Dungeons</button><button data-tab="crafting">Crafting</button><button data-tab="rebirth">Rebirth</button><button data-tab="map">World Map</button><button data-tab="daily">Daily</button><button data-tab="bosses">Boss Codex</button></div><div id="tabContent" class="list" style="padding-top:11px"></div></section>
+<section class="card"><div class="tabs"><button class="active" data-tab="upgrades">Upgrades</button><button data-tab="equipment">Equipment</button><button data-tab="skills">Skills</button><button data-tab="areas">Regions</button><button data-tab="quests">Quests</button><button data-tab="classes">Classes</button><button data-tab="pets">Pets</button><button data-tab="dungeon">Dungeons</button><button data-tab="crafting">Crafting</button><button data-tab="rebirth">Rebirth</button><button data-tab="map">World Map</button><button data-tab="daily">Daily</button><button data-tab="bosses">Boss Codex</button><button data-tab="gathering">Gathering</button></div><div id="tabContent" class="list" style="padding-top:11px"></div></section>
 <section class="card"><h2><span>📜 Adventure Log</span><span class="tools"><button id="saveBtn">Save</button><button id="exportBtn">Export</button><button id="importBtn">Import</button><button id="resetBtn">Reset</button></span></h2><div class="log" id="log"></div></section><div class="footer">Autosaves locally · Offline single player · Your save stays in this browser</div>
 </main>
 <script>
@@ -49,6 +49,10 @@ $('attackBtn').onclick=()=>strike();$('skillBtn').onclick=useSkill;$('autoBtn').
 
 /* UPDATE 2.0 SYSTEMS — additive and backward-compatible with existing saves */
 s.classId=s.classId||'Warrior';s.petId=s.petId||'Ember Fox';s.petLevel=s.petLevel||1;s.shards=s.shards||0;s.materials=s.materials||{wood:0,ore:0,essence:0};s.dungeonFloor=s.dungeonFloor||1;s.dungeonBest=s.dungeonBest||0;s.rebirths=s.rebirths||0;s.rebirthPoints=s.rebirthPoints||0;s.permanentPower=s.permanentPower||0;s.crafted=s.crafted||{};s.dailyDay=s.dailyDay||'';s.dailyClaimed=s.dailyClaimed||[];s.bossCodex=s.bossCodex||[];
+s.professions=s.professions||{woodcutting:{level:1,xp:0},mining:{level:1,xp:0},fishing:{level:1,xp:0},foraging:{level:1,xp:0},quarrying:{level:1,xp:0}};
+s.resources=s.resources||{wood:0,stone:0,copper:0,iron:0,goldOre:0,crystal:0,herbs:0,fish:0,rare:0};
+s.gatherActivity=s.gatherActivity||'woodcutting';s.gatherTool=s.gatherTool||{woodcutting:1,mining:1,fishing:1,foraging:1,quarrying:1};
+s.gatherLast=s.gatherLast||Date.now();s.gatherTotal=s.gatherTotal||0;s.gatherAchievements=s.gatherAchievements||[];s.cookingLevel=s.cookingLevel||1;s.smeltingLevel=s.smeltingLevel||1;
 const classData={
  Warrior:{desc:'Durable frontliner with stronger basic attacks',dmg:1.18,def:1.22,skill:3.8},
  Mage:{desc:'Arcane specialist with powerful skills',dmg:1.08,def:0.92,skill:5.1},
@@ -73,7 +77,7 @@ reward=function(){let before=s.bossKills;oldReward();s.materials.wood+=1+Math.fl
 function systemInfo(t){let d=document.createElement('div');d.className='system-note';d.textContent=t;$('tabContent').append(d)}
 const oldRenderTab=renderTab;
 renderTab=function(){
- if(!['classes','pets','dungeon','crafting','rebirth','map','daily','bosses'].includes(s.tab)){oldRenderTab();return}
+ if(!['classes','pets','dungeon','crafting','rebirth','map','daily','bosses','gathering'].includes(s.tab)){oldRenderTab();return}
  let c=$('tabContent');c.innerHTML='';
  if(s.tab==='classes'){
   systemInfo('Choose a class. Class changes are free and only change your combat bonuses and special strike.');
@@ -110,6 +114,30 @@ renderTab=function(){
   systemInfo('Daily rewards refresh by calendar day on this device. Complete the goals to claim bonus gold and shards.');
   tasks.forEach((q,i)=>{let done=s.dailyClaimed.includes(i),progress=i===0?Math.min(15,s.kills%1000):Math.min(q[3],q[2]);row(q[0],q[1]+' · '+progress+'/'+q[3],done?'CLAIMED':'Claim '+q[4]+' gold',()=>{if(done)return;s.dailyClaimed.push(i);s.gold+=q[4];s.shards+=2;write('Daily reward claimed: '+q[0]);render();save(true)},progress<q[3]||done)});
  }
+
+ if(s.tab==='gathering'){
+  const profs=[
+   ['woodcutting','🌲 Woodcutting','Greenwood Forest','wood','Logs'],
+   ['mining','⛏️ Mining','Ironstone Mine','copper','Ore'],
+   ['fishing','🎣 Fishing','Whispering Lake','fish','Fish'],
+   ['foraging','🌿 Foraging','Mossy Glade','herbs','Herbs'],
+   ['quarrying','🪨 Quarrying','Ancient Quarry','stone','Stone']
+  ];
+  const names={wood:'wood',stone:'stone',copper:'copper ore',iron:'iron ore',goldOre:'gold ore',crystal:'crystals',herbs:'herbs',fish:'fish',rare:'rare finds'};
+  const p=s.professions[s.gatherActivity]||{level:1,xp:0};
+  const active=profs.find(x=>x[0]===s.gatherActivity)||profs[0];
+  systemInfo('Gather independently from combat. Pick a profession and start gathering. Progress continues offline for up to 8 hours. Profession levels improve speed and unlock better materials.');
+  profs.forEach(x=>{let q=s.professions[x[0]];row(x[1],x[2]+' · Level '+q.level+' · '+q.xp+'/'+(q.level*35)+' XP',s.gatherActivity===x[0]?'SELECTED':'SELECT',()=>{s.gatherActivity=x[0];render();save(true)},false)});
+  row('Gathering activity','Currently gathering: '+active[4]+' at '+active[2],s.gatherRunning===false?'START':'GATHERING',()=>{s.gatherRunning=true;s.gatherLast=Date.now();write('Started '+active[1]+'.');render();save(true)},false);
+  row('Stop gathering','Pause profession progress','STOP',()=>{s.gatherRunning=false;s.gatherLast=Date.now();render();save(true)},!s.gatherRunning);
+  systemInfo('Materials: '+Object.entries(s.resources).map(([k,v])=>names[k]+': '+fmt(v)).join(' · '));
+  row('Upgrade '+active[1]+' tool','Tool tier '+(s.gatherTool[s.gatherActivity]||1)+' · Faster gathering · Cost '+fmt(80*(s.gatherTool[s.gatherActivity]||1))+' gold','UPGRADE',()=>{let t=s.gatherTool[s.gatherActivity]||1,cost=80*t;if(s.gold<cost)return;s.gold-=cost;s.gatherTool[s.gatherActivity]=t+1;write('Upgraded '+active[1]+' tool to tier '+(t+1)+'.');render();save(true)},s.gold<80*(s.gatherTool[s.gatherActivity]||1));
+  row('Gathering collection','Total gathered: '+fmt(s.gatherTotal)+' · Rare finds: '+fmt(s.resources.rare),'VIEW',()=>{},true);
+  row('Profession milestone','Reach level 10 in any profession for a bonus resource bundle','TRACK',()=>{},true);
+  row('Smelt metal','Convert 5 copper ore into 1 iron bar · Requires 5 copper ore','SMELT',()=>{if(s.resources.copper<5)return;s.resources.copper-=5;s.resources.iron=(s.resources.iron||0)+1;s.smeltingLevel++;write('Smelted 1 iron bar.');render();save(true)},s.resources.copper<5);
+  row('Cook fish','Convert 3 fish into 1 cooked meal · Restores health','COOK',()=>{if(s.resources.fish<3)return;s.resources.fish-=3;s.hp=Math.min(s.maxHp,s.hp+Math.floor(s.maxHp*.25));s.cookedMeals=(s.cookedMeals||0)+1;write('Cooked a meal and restored health.');render();save(true)},s.resources.fish<3);
+  row('Prepare herbal tonic','Convert 4 herbs into 1 potion','BREW',()=>{if(s.resources.herbs<4)return;s.resources.herbs-=4;s.potions++;write('Brewed a healing potion.');render();save(true)},s.resources.herbs<4);
+ }
  if(s.tab==='bosses'){
   systemInfo('The Boss Codex records guardians you have defeated. Bosses appear every tenth stage.');
   row('Boss victories',s.bossKills+' defeated · '+s.shards+' boss shards','RECORD',()=>{},true);
@@ -117,6 +145,30 @@ renderTab=function(){
  }
 };
 
-load();makeEnemy();render();setInterval(()=>{if(s.auto&&s.hp>0){strike();if(Math.random()<.23)enemyTurn()}},1050);setInterval(()=>{if(s.hp>0&&s.hp<s.maxHp)s.hp=Math.min(s.maxHp,s.hp+1);render()},5000);setInterval(()=>save(true),20000);addEventListener('beforeunload',()=>save(true));
+
+function gatherOnce(seconds=10){
+ if(!s.gatherRunning)return;
+ let id=s.gatherActivity||'woodcutting',p=s.professions[id]||(s.professions[id]={level:1,xp:0}),tool=s.gatherTool[id]||1;
+ let rate=Math.max(1,Math.floor((seconds/10)*(1+(p.level-1)*.035+(tool-1)*.18)));
+ let pool={woodcutting:['wood','rare'],mining:['copper','iron','goldOre','crystal'],fishing:['fish','rare'],foraging:['herbs','rare'],quarrying:['stone','crystal']}[id]||['wood'];
+ let resource=pool[0],qty=rate;
+ if(id==='mining'&&p.level>=8&&Math.random()<.18)resource='iron';
+ if(id==='mining'&&p.level>=20&&Math.random()<.12)resource='goldOre';
+ if((id==='mining'||id==='quarrying')&&p.level>=15&&Math.random()<.08)resource='crystal';
+ if(id==='fishing'&&p.level>=10&&Math.random()<.12)resource='rare';
+ if(id==='woodcutting'&&p.level>=12&&Math.random()<.12)resource='rare';
+ if(id==='foraging'&&p.level>=10&&Math.random()<.12)resource='rare';
+ s.resources[resource]=(s.resources[resource]||0)+qty;s.gatherTotal+=qty;
+ p.xp+=Math.max(1,Math.floor(seconds/10*5));
+ while(p.xp>=p.level*35){p.xp-=p.level*35;p.level++;write(id+' reached profession level '+p.level+'!')}
+ if(p.level>=10&&!s.gatherAchievements.includes(id+'10')){s.gatherAchievements.push(id+'10');s.resources.rare+=2;write(id+' level 10 milestone! +2 rare finds.')}
+}
+function gatherOffline(){
+ let now=Date.now(),elapsed=clamp((now-(s.gatherLast||now))/1000,0,8*3600);
+ if(s.gatherRunning&&elapsed>=10){let ticks=Math.floor(elapsed/10);for(let i=0;i<Math.min(ticks,2880);i++)gatherOnce(10);write('Offline gathering: '+fmt(ticks)+' work intervals completed.');}
+ s.gatherLast=now;
+}
+
+load();gatherOffline();makeEnemy();render();setInterval(()=>{if(s.auto&&s.hp>0){strike();if(Math.random()<.23)enemyTurn()}},1050);setInterval(()=>{if(s.hp>0&&s.hp<s.maxHp)s.hp=Math.min(s.maxHp,s.hp+1);if(s.gatherRunning){gatherOnce(10);s.gatherLast=Date.now()}render()},10000);setInterval(()=>{if(s.gatherRunning)gatherOnce(10);s.gatherLast=Date.now();save(true)},60000);setInterval(()=>save(true),20000);addEventListener('beforeunload',()=>save(true));
 })();
 </script></body></html>
