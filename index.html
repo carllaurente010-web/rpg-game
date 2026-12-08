@@ -4,13 +4,13 @@
 :root{--bg:#080e19;--panel:#111d2e;--panel2:#1a2a40;--line:#30445f;--gold:#f4c66d;--cyan:#73d9df;--text:#edf4ff;--muted:#9eafc7;--red:#ff7777;--green:#81e0a5}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#263d5d 0,#0b1423 48%,#070c15 100%);color:var(--text);font:14px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}header{position:sticky;top:0;z-index:10;text-align:center;padding:14px 12px;background:#08111feF;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}h1{margin:0;color:var(--gold);font-size:22px;letter-spacing:2px}header small{color:var(--muted)}.wrap{max-width:1050px;margin:auto;padding:12px;display:grid;gap:11px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stat,.card{background:linear-gradient(145deg,#17263a,#0f1929);border:1px solid var(--line);border-radius:15px;padding:12px;box-shadow:0 9px 24px #0004}.stat span{display:block;color:var(--muted);font-size:11px}.stat b{color:var(--gold);font-size:18px}.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:11px}.card h2{font-size:15px;margin:0 0 10px;color:var(--cyan);display:flex;justify-content:space-between;align-items:center}.arena{min-height:240px;text-align:center;padding:15px;border-radius:12px;background:radial-gradient(circle at 50% 40%,#304966,#121e30 72%);display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;overflow:hidden}.arena:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent,#ffffff08,transparent);pointer-events:none}.monster{font-size:68px;filter:drop-shadow(0 8px 9px #0009);animation:float 2.4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-8px) scale(1.03)}}.name{font-weight:850;font-size:19px}.muted{color:var(--muted);font-size:12px}.bar{height:12px;background:#070d16;border:1px solid #344a66;border-radius:30px;overflow:hidden;width:100%;margin:6px 0}.fill{height:100%;background:linear-gradient(90deg,#e34e5e,#ff9b70);transition:width .2s}.xp{background:linear-gradient(90deg,#36b6c7,#8be7cf)}.energy{background:linear-gradient(90deg,#9270e8,#d3a0ff)}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}button{border:1px solid #526b8b;background:linear-gradient(180deg,#344e6c,#20334b);color:white;border-radius:10px;padding:10px 9px;font-weight:750;font-size:12px;min-height:40px;cursor:pointer}button:active{transform:scale(.98)}button.gold{background:linear-gradient(180deg,#f5d080,#b78032);color:#241807;border:0}button:disabled{opacity:.4;cursor:not-allowed}.tabs{display:flex;gap:6px;overflow:auto;padding-bottom:3px}.tabs button{flex:1;white-space:nowrap}.tabs button.active{border-color:var(--gold);background:#453a27;color:var(--gold)}.list{display:grid;gap:7px}.item{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);padding:10px;border-radius:10px}.item b{display:block;font-size:13px}.item small{display:block;color:var(--muted);font-size:11px;margin-top:2px}.item button{min-width:100px}.log{height:105px;overflow:auto;color:var(--muted);font-size:11px;line-height:1.6}.log div{padding:2px 0;border-bottom:1px solid #ffffff0c}.pill{display:inline-block;padding:3px 7px;border-radius:20px;background:#31435b;color:#c8d8ec;font-size:10px}.boss{color:#ffb0a7}.notice{color:var(--green);font-size:12px;min-height:17px;margin-top:4px}.footer{text-align:center;color:var(--muted);font-size:10px;padding:3px 0 18px}.tools{display:flex;gap:6px}.tools button{min-height:30px;padding:5px 8px}
 @media(max-width:680px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.stat b{font-size:16px}.wrap{padding:9px}.card{padding:10px}.actions button{font-size:11px;padding:9px 5px}}
-</style></head><body>
+.tabs{flex-wrap:wrap}.tabs button{flex:0 0 auto}.rarity{font-weight:800;color:var(--gold)}.system-note{padding:9px;border:1px solid var(--line);border-radius:10px;background:#0c1726;color:var(--muted);font-size:12px;line-height:1.5}</style></head><body>
 <header><h1>REALM OF EMBERS</h1><small>ASCENSION UPDATE · Offline adventure</small></header>
 <main class="wrap">
 <section class="stats"><div class="stat"><span>GOLD</span><b id="gold">0</b></div><div class="stat"><span>PLAYER LEVEL</span><b id="level">1</b></div><div class="stat"><span>POWER</span><b id="power">5</b></div><div class="stat"><span>STAGE</span><b id="stageTop">1</b></div></section>
 <section class="layout"><div class="card"><h2><span>⚔ Battle Arena</span><span class="pill" id="area">Greenwood</span></h2><div class="arena"><div class="pill" id="enemyType">NORMAL ENEMY</div><div class="monster" id="monster">🟢</div><div class="name" id="enemyName">Mossling</div><div class="muted" id="enemyInfo">A creature of the old forest</div><div class="bar"><div class="fill" id="enemyBar"></div></div><div class="muted" id="enemyHp">20 / 20 HP</div><div class="notice" id="combatMsg"></div></div><div class="row" style="margin-top:9px"><span class="muted">EXP</span><b id="xpText">0 / 25</b></div><div class="bar"><div class="fill xp" id="xpBar"></div></div><div class="row"><span class="muted">Skill energy</span><b id="energyText">0 / 100</b></div><div class="bar"><div class="fill energy" id="energyBar"></div></div><div class="actions"><button class="gold" id="attackBtn">⚔ Attack</button><button id="skillBtn">✦ Power Strike</button><button id="autoBtn">Auto: ON</button></div></div>
 <div class="card"><h2>🧙 Adventurer</h2><div class="item"><div><b>Weapon</b><small id="weaponName">Worn Training Sword</small></div><b id="weaponDmg">+0 ATK</b></div><div class="item"><div><b>Armor</b><small id="armorName">Traveler Clothes</small></div><b id="armorDef">+0 DEF</b></div><div class="item"><div><b>Total damage</b><small>Per normal hit</small></div><b id="damage">5</b></div><div class="item"><div><b>Defense</b><small>Reduces enemy damage</small></div><b id="defense">0</b></div><div class="item"><div><b>Monster defeats</b><small>Lifetime total</small></div><b id="kills">0</b></div><div class="item"><div><b>Boss victories</b><small>Major milestones</small></div><b id="bossKills">0</b></div><div class="item"><div><b>Health</b><small id="healthText">100 / 100</small></div><b id="potions">0 potions</b></div></div></section>
-<section class="card"><div class="tabs"><button class="active" data-tab="upgrades">Upgrades</button><button data-tab="equipment">Equipment</button><button data-tab="skills">Skills</button><button data-tab="areas">Regions</button><button data-tab="quests">Quests</button></div><div id="tabContent" class="list" style="padding-top:11px"></div></section>
+<section class="card"><div class="tabs"><button class="active" data-tab="upgrades">Upgrades</button><button data-tab="equipment">Equipment</button><button data-tab="skills">Skills</button><button data-tab="areas">Regions</button><button data-tab="quests">Quests</button><button data-tab="classes">Classes</button><button data-tab="pets">Pets</button><button data-tab="dungeon">Dungeons</button><button data-tab="crafting">Crafting</button><button data-tab="rebirth">Rebirth</button><button data-tab="map">World Map</button><button data-tab="daily">Daily</button><button data-tab="bosses">Boss Codex</button></div><div id="tabContent" class="list" style="padding-top:11px"></div></section>
 <section class="card"><h2><span>📜 Adventure Log</span><span class="tools"><button id="saveBtn">Save</button><button id="exportBtn">Export</button><button id="importBtn">Import</button><button id="resetBtn">Reset</button></span></h2><div class="log" id="log"></div></section><div class="footer">Autosaves locally · Offline single player · Your save stays in this browser</div>
 </main>
 <script>
@@ -46,6 +46,77 @@ if(s.tab==='areas'){regions.forEach(r=>row(r[0],'Unlocks at stage '+r[1],s.stage
 if(s.tab==='quests'){let qs=[['Slayer I','Defeat 10 monsters',s.kills,10,80],['Veteran','Reach level 10',s.level,10,250],['Pathfinder','Reach stage 10',s.stage,10,300],['Boss Breaker','Defeat 1 boss',s.bossKills,1,500],['Slayer II','Defeat 100 monsters',s.kills,100,900],['Deep Explorer','Reach stage 50',s.stage,50,1800]];qs.forEach((q,i)=>{let done=(s.claimed||[]).includes(i);row(q[0],q[1]+' · '+Math.min(q[2],q[3])+'/'+q[3],done?'CLAIMED':'Claim '+q[4]+' gold',()=>{s.claimed.push(i);s.gold+=q[4];write('Quest claimed: '+q[0]);render();save(true)},q[2]<q[3]||done)})}}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{s.tab=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));renderTab()});
 $('attackBtn').onclick=()=>strike();$('skillBtn').onclick=useSkill;$('autoBtn').onclick=()=>{s.auto=!s.auto;render()};$('saveBtn').onclick=()=>save();$('exportBtn').onclick=()=>{save(true);let blob=new Blob([JSON.stringify(s)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='realm-of-embers-save.json';a.click();URL.revokeObjectURL(a.href);write('Save exported.')};$('importBtn').onclick=()=>{let i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=()=>{let r=new FileReader();r.onload=()=>{try{let v=JSON.parse(r.result);if(!v||typeof v.level!=='number'||typeof v.gold!=='number')throw 0;s={...s,...v};save(true);makeEnemy();write('Save imported successfully.')}catch(e){alert('Invalid save file.')}};r.readAsText(i.files[0])};i.click()};$('resetBtn').onclick=()=>{if(confirm('Reset all Realm of Embers progress on this device? Export your save first if you want a backup.')){localStorage.removeItem('realmEmbersSave');location.reload()}};
+
+/* UPDATE 2.0 SYSTEMS — additive and backward-compatible with existing saves */
+s.classId=s.classId||'Warrior';s.petId=s.petId||'Ember Fox';s.petLevel=s.petLevel||1;s.shards=s.shards||0;s.materials=s.materials||{wood:0,ore:0,essence:0};s.dungeonFloor=s.dungeonFloor||1;s.dungeonBest=s.dungeonBest||0;s.rebirths=s.rebirths||0;s.rebirthPoints=s.rebirthPoints||0;s.permanentPower=s.permanentPower||0;s.crafted=s.crafted||{};s.dailyDay=s.dailyDay||'';s.dailyClaimed=s.dailyClaimed||[];s.bossCodex=s.bossCodex||[];
+const classData={
+ Warrior:{desc:'Durable frontliner with stronger basic attacks',dmg:1.18,def:1.22,skill:3.8},
+ Mage:{desc:'Arcane specialist with powerful skills',dmg:1.08,def:0.92,skill:5.1},
+ Assassin:{desc:'Fast striker with high critical potential',dmg:1.28,def:0.88,skill:4.2},
+ Archer:{desc:'Balanced ranged damage and steady energy',dmg:1.13,def:1.02,skill:4.0}
+};
+const petData={
+ 'Ember Fox':{desc:'Adds attack power',icon:'🦊',dmg:4,def:0},
+ 'Stone Cub':{desc:'Adds defense',icon:'🐻',dmg:1,def:5},
+ 'Moon Owl':{desc:'Improves skill damage',icon:'🦉',dmg:2,def:2},
+ 'Moss Turtle':{desc:'A sturdy companion',icon:'🐢',dmg:1,def:4},
+ 'Storm Hawk':{desc:'A swift damage companion',icon:'🦅',dmg:5,def:1}
+};
+const oldStats=stats;
+stats=function(){let v=oldStats(),c=classData[s.classId]||classData.Warrior,p=petData[s.petId]||petData['Ember Fox'];return {dmg:Math.floor((v.dmg+p.dmg+s.permanentPower)*c.dmg+s.petLevel),def:Math.floor((v.def+p.def)*c.def)}};
+const oldStrike=strike;
+strike=function(mult=1){let c=classData[s.classId]||classData.Warrior,crit=s.classId==='Assassin'&&Math.random()<.18?1.8:1;oldStrike(mult*crit);if(s.petId==='Moon Owl'&&s.energy<100)s.energy=clamp(s.energy+2,0,100)};
+const oldUseSkill=useSkill;
+useSkill=function(){if(s.energy<100)return;let c=classData[s.classId]||classData.Warrior;s.energy=0;oldStrike((c.skill+s.skillLevel*.6));$('combatMsg').textContent=s.classId.toUpperCase()+' SPECIAL STRIKE!'};
+const oldReward=reward;
+reward=function(){let before=s.bossKills;oldReward();s.materials.wood+=1+Math.floor(Math.random()*3);s.materials.ore+=1+Math.floor(Math.random()*2);if(Math.random()<.28)s.materials.essence++;if(s.bossKills>before){s.shards+=3;s.bossCodex.push('Stage '+s.stage+' Guardian');s.materials.essence+=3} };
+function systemInfo(t){let d=document.createElement('div');d.className='system-note';d.textContent=t;$('tabContent').append(d)}
+const oldRenderTab=renderTab;
+renderTab=function(){
+ if(!['classes','pets','dungeon','crafting','rebirth','map','daily','bosses'].includes(s.tab)){oldRenderTab();return}
+ let c=$('tabContent');c.innerHTML='';
+ if(s.tab==='classes'){
+  systemInfo('Choose a class. Class changes are free and only change your combat bonuses and special strike.');
+  Object.entries(classData).forEach(([id,v])=>row(id,v.desc+' · ATK '+Math.round(v.dmg*100)+'% · DEF '+Math.round(v.def*100)+'%',s.classId===id?'EQUIPPED':'SELECT',()=>{s.classId=id;write('Class changed to '+id+'.');render();save(true)},false));
+ }
+ if(s.tab==='pets'){
+  systemInfo('Companions provide small passive bonuses. Upgrade your active pet with gold and materials.');
+  Object.entries(petData).forEach(([id,p],i)=>{let unlocked=i===0||s.kills>=(i*25);row(p.icon+' '+id,p.desc+' · ATK +'+p.dmg+' · DEF +'+p.def,unlocked?(s.petId===id?'ACTIVE':'EQUIP'):'Unlock at '+(i*25)+' defeats',()=>{if(!unlocked)return;s.petId=id;render();save(true)},!unlocked)});
+  row('Train '+s.petId,'Pet level '+s.petLevel+' · +1 bonus attack per level','🪙 '+fmt(120*s.petLevel),()=>buy(120*s.petLevel,()=>{s.petLevel++}),s.gold<120*s.petLevel);
+ }
+ if(s.tab==='dungeon'){
+  systemInfo('Endless solo dungeon. Each floor is a tougher encounter. Clear floors for shards and crafting materials. Your main stage is unchanged.');
+  row('Dungeon Floor '+s.dungeonFloor,'Best floor '+s.dungeonBest+' · Recommended power '+fmt(s.dungeonFloor*18),'ENTER',()=>{let need=Math.floor(22*Math.pow(1.27,s.dungeonFloor-1)),power=stats().dmg+stats().def;if(power<need){$('combatMsg').textContent='Dungeon too strong. Upgrade your gear first.';return}let rewardGold=100*s.dungeonFloor;s.gold+=rewardGold;s.shards+=1+Math.floor(s.dungeonFloor/5);s.materials.ore+=2;s.materials.essence+=s.dungeonFloor%5===0?2:0;s.dungeonBest=Math.max(s.dungeonBest,s.dungeonFloor);s.dungeonFloor++;write('Dungeon cleared! +'+rewardGold+' gold and shards.');render();save(true)},false);
+  row('Dungeon rewards','Gold, shards, ore and occasional essence','INFO',()=>{},true);
+ }
+ if(s.tab==='crafting'){
+  systemInfo('Crafting consumes materials earned from monsters and dungeons. Crafted bonuses are permanent and stack with equipment.');
+  const recipes=[['Tempered Edge','wood',8,'ore',5,'essence',1,'damage',12],['Guardian Sigil','ore',10,'essence',3,'wood',2,'defense',10],['Astral Core','essence',8,'ore',12,'wood',12,'power',30]];
+  recipes.forEach(([name,m1,n1,m2,n2,m3,n3,type,val])=>{let ok=s.materials[m1]>=n1&&s.materials[m2]>=n2&&s.materials[m3]>=n3;row(name,'Needs '+n1+' '+m1+', '+n2+' '+m2+', '+n3+' '+m3+' · Materials: '+s.materials.wood+' wood / '+s.materials.ore+' ore / '+s.materials.essence+' essence','CRAFT',()=>{if(!ok)return;s.materials[m1]-=n1;s.materials[m2]-=n2;s.materials[m3]-=n3;if(type==='damage')s.damage+=val;else if(type==='defense')s.defense+=val;else s.permanentPower+=val;s.crafted[name]=(s.crafted[name]||0)+1;write('Crafted '+name+'.');render();save(true)},!ok)});
+ }
+ if(s.tab==='rebirth'){
+  let req= Math.max(20,s.level>=20?20:9999),can=s.level>=req;
+  systemInfo('Rebirth resets level, gold, stage and ordinary gear progression in exchange for permanent Rebirth Points. Your achievements, pets, class, dungeon record and crafted bonuses remain.');
+  row('Rebirth','Current rebirths '+s.rebirths+' · Points '+s.rebirthPoints,'REBIRTH',()=>{if(!can||!confirm('Rebirth now? Level, gold, stage, upgrades and equipment reset. Your permanent bonuses and records remain.'))return;let points=Math.max(1,Math.floor(s.level/10));s.rebirthPoints+=points;s.rebirths++;s.permanentPower+=points*3;s.gold=0;s.level=1;s.xp=0;s.stage=1;s.kills=0;s.damage=5;s.defense=0;s.weapon=0;s.armor=0;s.damageUpgrade=0;s.defUpgrade=0;s.hpUpgrade=0;s.maxHp=100;s.hp=100;s.bossStage=0;s.energy=0;makeEnemy();write('Rebirth complete! Earned '+points+' points and permanent power.');save(true)},!can);
+  row('Permanent Rebirth Power','Current permanent attack bonus: +'+s.permanentPower,'PASSIVE',()=>{},true);
+ }
+ if(s.tab==='map'){
+  systemInfo('Explore the world regions as your stage advances. Each region has its own monster family and recommended stage.');
+  regions.forEach((r,i)=>row(['Greenwood','Whispering Caves','Ashen Highlands','Sunken Ruins','Void Frontier','Celestial Rift'][i], 'Recommended stage '+r[1]+' · '+(s.stage>=r[1]?'Discovered':'Not discovered'),s.stage>=r[1]?'DISCOVERED':'LOCKED',()=>{},s.stage<r[1]));
+ }
+ if(s.tab==='daily'){
+  let day=new Date().toISOString().slice(0,10);if(s.dailyDay!==day){s.dailyDay=day;s.dailyClaimed=[]}
+  let tasks=[['Daily Hunter','Defeat 15 monsters',s.kills%1000,15,180],['Daily Delver','Clear a dungeon floor',s.dungeonBest,1,220],['Daily Growth','Reach level 3',s.level,3,160]];
+  systemInfo('Daily rewards refresh by calendar day on this device. Complete the goals to claim bonus gold and shards.');
+  tasks.forEach((q,i)=>{let done=s.dailyClaimed.includes(i),progress=i===0?Math.min(15,s.kills%1000):Math.min(q[3],q[2]);row(q[0],q[1]+' · '+progress+'/'+q[3],done?'CLAIMED':'Claim '+q[4]+' gold',()=>{if(done)return;s.dailyClaimed.push(i);s.gold+=q[4];s.shards+=2;write('Daily reward claimed: '+q[0]);render();save(true)},progress<q[3]||done)});
+ }
+ if(s.tab==='bosses'){
+  systemInfo('The Boss Codex records guardians you have defeated. Bosses appear every tenth stage.');
+  row('Boss victories',s.bossKills+' defeated · '+s.shards+' boss shards','RECORD',()=>{},true);
+  (s.bossCodex||[]).slice(-20).reverse().forEach((n,i)=>row('👑 '+n,'Guardian defeated and recorded','LOGGED',()=>{},true));
+ }
+};
+
 load();makeEnemy();render();setInterval(()=>{if(s.auto&&s.hp>0){strike();if(Math.random()<.23)enemyTurn()}},1050);setInterval(()=>{if(s.hp>0&&s.hp<s.maxHp)s.hp=Math.min(s.maxHp,s.hp+1);render()},5000);setInterval(()=>save(true),20000);addEventListener('beforeunload',()=>save(true));
 })();
 </script></body></html>
