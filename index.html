@@ -169,6 +169,6 @@ function gatherOffline(){
  s.gatherLast=now;
 }
 
-load();gatherOffline();makeEnemy();render();setInterval(()=>{if(s.auto&&s.hp>0){strike();if(Math.random()<.23)enemyTurn()}},1050);setInterval(()=>{if(s.hp>0&&s.hp<s.maxHp)s.hp=Math.min(s.maxHp,s.hp+1);if(s.gatherRunning){gatherOnce(10);s.gatherLast=Date.now()}render()},10000);setInterval(()=>{if(s.gatherRunning)gatherOnce(10);s.gatherLast=Date.now();save(true)},60000);setInterval(()=>save(true),20000);addEventListener('beforeunload',()=>save(true));
+load();gatherOffline();makeEnemy();render();setInterval(()=>{if(s.auto&&s.hp>0){strike();if(Math.random()<.23)enemyTurn()}},1050);setInterval(()=>{if(s.hp>0&&s.hp<s.maxHp)s.hp=Math.min(s.maxHp,s.hp+1);if(s.gatherRunning){gatherOnce(10);s.gatherLast=Date.now()}render()},10000);setInterval(()=>{s.gatherLast=Date.now();save(true)},60000);setInterval(()=>save(true),20000);addEventListener('beforeunload',()=>save(true));
 })();
 </script></body></html>
