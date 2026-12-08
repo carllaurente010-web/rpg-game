@@ -355,7 +355,7 @@ function v5RenderSkillTree(){
 }
 function v5RenderPets(){
  let c=$('tabContent');
- v5Info('Ten new companions join your existing pet system. Unlock them with shards, level them with gold, and evolve them at level 10 for a stronger passive bonus. Your original pets remain available in your save.');
+ v5Info('Twenty new companions join your existing pet system. Unlock them with shards, level them with gold, and evolve them at level 10 for a stronger passive bonus. Your original pets remain available in your save.');
  v5Pets.forEach((p,i)=>{let owned=v5PetOwned(p[0]),lv=v5.petLevels[p[0]]||1,cost=120+ i*55+(lv-1)*180,evolved=!!v5.petEvolved[p[0]],type=p[2],bonus=(p[3]*(1+(lv-1)*.08+(evolved?1.2:0))*100).toFixed(1);let desc=p[1]+' '+type+' passive · '+bonus+'%'+(owned?' · Level '+lv+(evolved?' · Evolved':''):' · Unlock with '+(3+i)+' shards');let label=!owned?'UNLOCK · '+(3+i)+' shards':evolved?'MAX EVOLUTION':lv<10?'LEVEL UP · '+fmt(cost):'EVOLVE · 8 shards';row(p[1]+' '+p[0],desc,label,()=>{if(!owned){let price=3+i;if(s.shards<price)return;s.shards-=price;v5AddPet(p)}else if(!evolved&&lv<10){if(s.gold<cost)return;s.gold-=cost;v5.petLevels[p[0]]=lv+1;write(p[0]+' reached level '+(lv+1)+'.')}else if(!evolved&&s.shards>=8){s.shards-=8;v5.petEvolved[p[0]]=true;write(p[0]+' evolved! Passive power increased.')}render();save(true)},!owned?s.shards<3+i:evolved||(lv<10?s.gold<cost:s.shards<8))});
  let b=v5PetBonus();v5Info('New companion roster: '+v5.petRoster.length+'/10 · Current passive bonus: '+(b.atk*100).toFixed(1)+'% attack · '+(b.def*100).toFixed(1)+'% defense.');
 }
@@ -507,7 +507,7 @@ const v7Worlds=[
  {name:'Verdant Eternity',stage:2500,boss:'Verdra Prime',icon:'🌳',desc:'A living world where every forest remembers.',gold:2100000,shards:550,aether:36},
  {name:'Throne of the Lost Gods',stage:3000,boss:'The Forgotten Pantheon',icon:'🏛️',desc:'The final seat of the lost divine pantheon.',gold:3200000,shards:700,aether:45}
 ];
-v5Worlds.push(...v7Worlds);
+v5Worlds.push(...v7Worlds);const v7SeenWorlds=new Set();for(let i=v5Worlds.length-1;i>=0;i--){if(v7SeenWorlds.has(v5Worlds[i].name))v5Worlds.splice(i,1);else v7SeenWorlds.add(v5Worlds[i].name)}
 [
  {name:'Celestial Circlet',slot:'helmet',rarity:'Celestial',atk:2600,def:3900,set:'Godforged'},
  {name:'Godforged Aegis',slot:'chest',rarity:'Godforged',atk:2200,def:7200,set:'Godforged'},
@@ -549,6 +549,7 @@ const statsBeforeV7=stats;
 stats=function(){let z=statsBeforeV7(),a=0,d=0,crit=0;v7Gods.forEach(g=>{let n=v7GodLevel(g.id)*g.base;if(g.stat==='atk')a+=n;if(g.stat==='def')d+=n;if(g.stat==='critical')crit+=n;if(g.stat==='all'){a+=n;d+=n}});return {dmg:Math.floor(z.dmg*(1+a)),def:Math.floor(z.def*(1+d))}};
 const rewardBeforeV7=reward;
 reward=function(){let e=data();rewardBeforeV7();if(e.boss){v7.favor+=2;write('Divine Favor +2 for defeating a boss.')}let goldBonus=Math.floor(e.gold*v7GodLevel('orun')*.04);if(goldBonus)s.gold+=goldBonus};
+const strikeBeforeV7=strike;strike=function(mult=1){if(Math.random()<Math.min(.25,v7GodLevel('nyx')*.012))mult*=2;strikeBeforeV7(mult)};
 const renderBeforeV7=renderTab;
 renderTab=function(){
  if(s.tab==='gods'){v7RenderGods();return}
@@ -557,6 +558,6 @@ renderTab=function(){
  renderBeforeV7();
 };
 
-load();Object.assign(v7,s.v7||{});s.v7=v7;v7.favor=v7.favor||0;v7.blessings=v7.blessings||{};v7.gauntletFloor=v7.gauntletFloor||1;v7.gauntletBest=v7.gauntletBest||0;v7.raidReadyAt=v7.raidReadyAt||0;if(s.level>500){s.level=500;s.xp=0}if(s.dungeonFloor>500)s.dungeonFloor=500;gatherOffline();makeEnemy();render();setInterval(()=>{if(s.auto&&s.hp>0){strike();if(Math.random()<.23)enemyTurn()}},1050);setInterval(()=>{if(s.hp>0&&s.hp<s.maxHp)s.hp=Math.min(s.maxHp,s.hp+1);if(s.gatherRunning){gatherOnce(10);s.gatherLast=Date.now()}render()},10000);setInterval(()=>{s.gatherLast=Date.now();save(true)},60000);setInterval(()=>updateGatherIndicator(),200);setInterval(()=>save(true),20000);addEventListener('beforeunload',()=>save(true));
+load();Object.assign(v5,s.v5||{});s.v5=v5;Object.assign(v6,s.v6||{});s.v6=v6;Object.assign(v7,s.v7||{});s.v7=v7;v7.favor=v7.favor||0;v7.blessings=v7.blessings||{};v7.gauntletFloor=v7.gauntletFloor||1;v7.gauntletBest=v7.gauntletBest||0;v7.raidReadyAt=v7.raidReadyAt||0;if(s.level>500){s.level=500;s.xp=0}if(s.dungeonFloor>500)s.dungeonFloor=500;gatherOffline();makeEnemy();render();setInterval(()=>{if(s.auto&&s.hp>0){strike();if(Math.random()<.23)enemyTurn()}},1050);setInterval(()=>{if(s.hp>0&&s.hp<s.maxHp)s.hp=Math.min(s.maxHp,s.hp+1);if(s.gatherRunning){gatherOnce(10);s.gatherLast=Date.now()}render()},10000);setInterval(()=>{s.gatherLast=Date.now();save(true)},60000);setInterval(()=>updateGatherIndicator(),200);setInterval(()=>save(true),20000);addEventListener('beforeunload',()=>save(true));
 })();
 </script></body></html>
