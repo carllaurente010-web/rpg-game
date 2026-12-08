@@ -354,7 +354,7 @@ function v5RenderSkillTree(){
  nodes.forEach(([id,n,desc])=>{let lv=v5.skills[id]||0,cost=lv<5?1:lv<12?2:3;row(n+' · Rank '+lv+'/20',desc+' · Next rank costs '+cost+' points','UPGRADE',()=>{if(v5.skillPoints<cost||lv>=20)return;v5.skillPoints-=cost;v5.skills[id]=lv+1;write(n+' upgraded to rank '+(lv+1)+'.');render();save(true)},v5.skillPoints<cost||lv>=20)});
 }
 function v5RenderPets(){
- let c=$('tabContent');c.innerHTML='';
+ let c=$('tabContent');
  v5Info('Ten new companions join your existing pet system. Unlock them with shards, level them with gold, and evolve them at level 10 for a stronger passive bonus. Your original pets remain available in your save.');
  v5Pets.forEach((p,i)=>{let owned=v5PetOwned(p[0]),lv=v5.petLevels[p[0]]||1,cost=120+ i*55+(lv-1)*180,evolved=!!v5.petEvolved[p[0]],type=p[2],bonus=(p[3]*(1+(lv-1)*.08+(evolved?1.2:0))*100).toFixed(1);let desc=p[1]+' '+type+' passive · '+bonus+'%'+(owned?' · Level '+lv+(evolved?' · Evolved':''):' · Unlock with '+(3+i)+' shards');let label=!owned?'UNLOCK · '+(3+i)+' shards':evolved?'MAX EVOLUTION':lv<10?'LEVEL UP · '+fmt(cost):'EVOLVE · 8 shards';row(p[1]+' '+p[0],desc,label,()=>{if(!owned){let price=3+i;if(s.shards<price)return;s.shards-=price;v5AddPet(p)}else if(!evolved&&lv<10){if(s.gold<cost)return;s.gold-=cost;v5.petLevels[p[0]]=lv+1;write(p[0]+' reached level '+(lv+1)+'.')}else if(!evolved&&s.shards>=8){s.shards-=8;v5.petEvolved[p[0]]=true;write(p[0]+' evolved! Passive power increased.')}render();save(true)},!owned?s.shards<3+i:evolved||(lv<10?s.gold<cost:s.shards<8))});
  let b=v5PetBonus();v5Info('New companion roster: '+v5.petRoster.length+'/10 · Current passive bonus: '+(b.atk*100).toFixed(1)+'% attack · '+(b.def*100).toFixed(1)+'% defense.');
@@ -384,7 +384,7 @@ const renderBeforeV5=renderTab;
 renderTab=function(){
  if(s.tab==='worlds'){v5RenderWorlds();return}
  if(s.tab==='skilltree'){v5RenderSkillTree();return}
- if(s.tab==='pets'){v5RenderPets();return}
+ if(s.tab==='pets'){renderBeforeV5();v5RenderPets();return}
  if(s.tab==='expeditions'){v5RenderExpeditions();return}
  if(s.tab==='collection'){v5RenderCollection();return}
  if(s.tab==='achievements'){v5RenderAchievements();return}
